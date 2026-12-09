@@ -210,7 +210,7 @@ abstract final class PortfolioData {
   static const String heroLine2 = 'EXPERIENCES\n';
   static const String heroLine3 = 'THAT MATTER.';
   static const String heroSubtitle =
-      'Flutter & Dart developer crafting fast, responsive cross-platform apps for iOS and Android.';
+      'Flutter developer & UI designer with 5+ years of experience building cross-platform apps for iOS, Android, and Web.';
   static const String heroPrimaryCta = 'Download Resume ⤓';
   static const String heroSecondaryCta = 'View LinkedIn ↗';
   static const String characterAsset = 'assets/character.png';
@@ -233,7 +233,7 @@ abstract final class PortfolioData {
   static const List<String> characterSpeechLines = [
     'Hi, I’m Arun! 👋',
     'Flutter dev from Kerala 🇮🇳',
-    '4+ years, 2 live apps 📱',
+    '5+ years, 2 live apps 📱',
     'Let’s build something great 🚀',
     'See my work below ↓',
   ];
@@ -243,13 +243,13 @@ abstract final class PortfolioData {
   static const String aboutBefore = 'Building ideas into';
   static const String aboutHighlight = 'powerful mobile apps.';
   static const String aboutBio =
-      'Mobile developer crafting fast, maintainable iOS and Android apps with Flutter & Dart. I built and own Equipo Care from scratch and maintain live production releases for Equipo Care and Contigo.';
+      'Flutter developer with 5+ years of experience across full-time, freelance, and remote work building cross-platform mobile and web apps. I built and own Equipo Care from scratch with BLoC and Clean Architecture, direct UI/UX for Contigo, and automate store releases with GitHub Actions CI/CD.';
 
   static const List<StatItem> aboutStats = [
-    StatItem(Icons.schedule, 'Experience', '4+ Years'),
+    StatItem(Icons.schedule, 'Experience', '5+ Years'),
     StatItem(Icons.phone_iphone, 'Live apps', '2'),
-    StatItem(Icons.terminal, 'Projects', '4+'),
-    StatItem(Icons.place_outlined, 'Based in', 'Kerala, India'),
+    StatItem(Icons.terminal, 'Projects', '6+'),
+    StatItem(Icons.place_outlined, 'Based in', 'Trivandrum, India'),
   ];
 
   static const String flutterExpTitle = 'Flutter Experience';
@@ -272,26 +272,36 @@ abstract final class PortfolioData {
   static const List<ExperienceItem> experiences = [
     ExperienceItem(
       'Flutter Developer & Application Designer',
-      'Equipo Health, Trivandrum · Apr 2024 – Present',
+      'Equipo Health, Trivandrum, Kerala · 2024 – Present',
       [
-        'Built and managed Equipo Care from scratch in Flutter with a brand-new codebase and BLoC business logic.',
-        'Took full ownership of architecture, development, QA and maintenance for Equipo Care and Contigo on iOS and Android.',
-        'Integrated Firebase Auth, Cloud Firestore and REST APIs; shipped App Store and Play Store releases.',
-        'Set up GitHub Actions CI/CD and built Android and iOS home-screen widgets.',
+        'Built and manage the full lifecycle of Equipo Care App from scratch in Flutter with a new codebase, BLoC business logic, QA, and deployment.',
+        'Direct UI/UX design and frontend implementation for Contigo across iOS and Android.',
+        'Integrated Firebase (Authentication, Firestore), REST APIs, and Android/iOS home-screen widgets following Clean Architecture.',
+        'Set up GitHub Actions CI/CD pipelines and shipped 2 live production apps to Google Play and the Apple App Store.',
       ],
     ),
     ExperienceItem(
-      'Angular Developer (Intern)',
-      'Appsteams, Infopark, Kochi · 2024 (3 months)',
+      'Software Engineer Intern (Angular)',
+      'Apps Team Technologies Pvt. Ltd, Kochi Infopark · Mar 2024 – Apr 2024',
       [
-        'Delivered frontend features and UI enhancements with Angular and TypeScript.',
+        'Delivered frontend features and UI enhancements during an Angular and TypeScript internship.',
+        'Collaborated with senior developers through Git-based workflows and code reviews.',
       ],
     ),
     ExperienceItem(
-      'Junior Software Developer',
-      'Spinecodes Solutions LLP, Malappuram · Jul 2020 – Sep 2021',
+      'Freelance Flutter Developer',
+      'Freelance, Remote · Sep 2021 – Nov 2023 (2 yrs 3 mos)',
       [
-        'Built Flutter, Android (Java) and responsive web projects for clients.',
+        'Designed, built, and delivered cross-platform mobile apps with Flutter and Firebase for remote clients.',
+        'Managed work end to end as a solo developer across architecture, development, testing, debugging, and delivery.',
+      ],
+    ),
+    ExperienceItem(
+      'Software Engineer (Frontend & Mobile)',
+      'Spinecodes LLP, Malappuram, Kerala · Jul 2020 – Sep 2021 (1 yr 3 mos)',
+      [
+        'Delivered client projects across 3 platforms: Flutter, Android (Java), and responsive web (HTML, CSS, Bootstrap, JavaScript).',
+        'Collaborated with UI and backend teams and gained early hands-on experience with Dart and Flutter widgets.',
       ],
     ),
   ];
@@ -338,12 +348,12 @@ abstract final class PortfolioData {
       tag: 'Equipo Health · Live app',
       title: 'Contigo',
       description:
-          'A second live cross-platform app I develop, test and maintain for iOS and Android.',
+          'A live cross-platform health app on iOS and Android where I direct UI/UX design, frontend implementation, testing, and store releases.',
       bullets: [
-        'End-to-end delivery: features, QA and store releases',
-        'Push notifications with Firebase Cloud Messaging',
+        'Directed UI/UX and cross-platform Flutter frontend across iOS and Android',
+        'End-to-end delivery: features, QA, push notifications (FCM), and store releases',
       ],
-      tags: ['Flutter', 'Dart', 'FCM'],
+      tags: ['Flutter', 'Dart', 'UI/UX', 'FCM'],
       mockupKind: ShowcaseMockupKind.contigo,
       iconAsset: 'assets/store/contigo_icon.png',
       screenshotAssets: [
@@ -484,7 +494,7 @@ abstract final class PortfolioData {
   ];
 
   static const List<SkillCategoryItem> skillCategories = [
-    SkillCategoryItem(Icons.phone_android, 'Mobile', [
+    SkillCategoryItem(Icons.phone_android, 'Mobile & Release', [
       SkillChipData('Flutter', highlighted: true),
       SkillChipData('Dart', highlighted: true),
       SkillChipData('iOS'),
@@ -493,14 +503,20 @@ abstract final class PortfolioData {
       SkillChipData('Native Languages'),
       SkillChipData('Home Widgets'),
       SkillChipData('QR Scanner'),
+      SkillChipData('Play & App Store'),
     ]),
-    SkillCategoryItem(Icons.layers_outlined, 'Architecture', [
+    SkillCategoryItem(Icons.layers_outlined, 'Architecture & Web', [
       SkillChipData('BLoC', highlighted: true),
+      SkillChipData('Clean Architecture', highlighted: true),
       SkillChipData('Riverpod'),
       SkillChipData('Provider'),
-      SkillChipData('Clean Architecture', highlighted: true),
       SkillChipData('MVVM'),
       SkillChipData('MVC'),
+      SkillChipData('Angular'),
+      SkillChipData('TypeScript'),
+      SkillChipData('JavaScript'),
+      SkillChipData('HTML / CSS'),
+      SkillChipData('Bootstrap'),
     ]),
     SkillCategoryItem(Icons.storage_outlined, 'Backend & Storage', [
       SkillChipData('REST'),
@@ -514,13 +530,20 @@ abstract final class PortfolioData {
       SkillChipData('Hive'),
       SkillChipData('SharedPreferences'),
     ]),
-    SkillCategoryItem(Icons.brush_outlined, 'UI/UX & DevOps', [
+    SkillCategoryItem(Icons.brush_outlined, 'UI/UX, Tools & IoT', [
       SkillChipData('Figma'),
       SkillChipData('Photoshop'),
+      SkillChipData('Responsive Design'),
       SkillChipData('Git'),
       SkillChipData('GitHub Actions'),
-      SkillChipData('Xcode'),
+      SkillChipData('QA & Debugging'),
+      SkillChipData('Agile'),
       SkillChipData('Android Studio'),
+      SkillChipData('VS Code'),
+      SkillChipData('Xcode'),
+      SkillChipData('Python'),
+      SkillChipData('C / C++'),
+      SkillChipData('Raspberry Pi'),
     ]),
   ];
 
@@ -533,7 +556,7 @@ abstract final class PortfolioData {
     EducationItem(
       Icons.school_outlined,
       'B.Tech in Computer Science and Engineering',
-      'Govt. Engineering College Wayanad',
+      'Government Engineering College Wayanad, Kerala',
       [
         SkillChipData('Oct 2020 – Jul 2023', highlighted: true),
         SkillChipData('CGPA 7.12 / 10'),
@@ -542,7 +565,7 @@ abstract final class PortfolioData {
     EducationItem(
       Icons.school_outlined,
       'Diploma in Computer Engineering',
-      'Madin Polytechnic College, Malappuram',
+      'Madin Polytechnic College, Malappuram, Kerala',
       [
         SkillChipData('Aug 2017 – May 2020', highlighted: true),
         SkillChipData('CGPA 8.94 / 10'),
@@ -553,8 +576,8 @@ abstract final class PortfolioData {
   static const List<EducationItem> credentials = [
     EducationItem(
       Icons.workspace_premium_outlined,
-      'Application Development using Android',
-      'Certification',
+      'Certifications',
+      'Application Development using Android · NSDC CNC Operator (ASAP)',
     ),
     EducationItem(
       Icons.workspace_premium_outlined,

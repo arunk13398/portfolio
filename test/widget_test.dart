@@ -32,6 +32,11 @@ void main() {
     expect(find.text('Crashlytics'), findsOneWidget);
     expect(find.text('QR Scanner'), findsOneWidget);
     expect(find.text('Objective-C'), findsOneWidget);
+    expect(find.text('5+ Years'), findsOneWidget);
+    expect(find.text('Freelance Flutter Developer'), findsOneWidget);
+    expect(find.text('Angular'), findsOneWidget);
+    expect(find.text('VS Code'), findsOneWidget);
+    expect(find.text('Raspberry Pi'), findsOneWidget);
     expect(find.text('App Store ↗'), findsNWidgets(2));
     expect(find.text('Google Play ↗'), findsNWidgets(3));
     expect(find.text('Website ↗'), findsNothing);
@@ -89,7 +94,7 @@ void main() {
 
     final certCard = tester.getRect(
       find.ancestor(
-        of: find.text('Application Development using Android'),
+        of: find.text('Certifications'),
         matching: find.byType(GlassCard),
       ).first,
     );
