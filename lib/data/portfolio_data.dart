@@ -211,7 +211,7 @@ abstract final class PortfolioData {
   static const String heroLine2 = 'EXPERIENCES\n';
   static const String heroLine3 = 'THAT MATTER.';
   static const String heroSubtitle =
-      'Flutter developer & UI designer with 5+ years of experience building cross-platform apps for iOS, Android, and Web.';
+      'Flutter developer & UI designer with 4+ years of experience building cross-platform apps for iOS, Android, and Web.';
   static const String heroPrimaryCta = 'Download Resume ⤓';
   static const String heroSecondaryCta = 'View LinkedIn ↗';
   static const String characterAsset = 'assets/character.png';
@@ -234,7 +234,7 @@ abstract final class PortfolioData {
   static const List<String> characterSpeechLines = [
     'Hi, I’m Arun! 👋',
     'Flutter dev from Kerala 🇮🇳',
-    '5+ years, 2 live apps 📱',
+    '4+ years, 2 live apps 📱',
     'Let’s build something great 🚀',
     'See my work below ↓',
   ];
@@ -243,11 +243,41 @@ abstract final class PortfolioData {
   static const String aboutTag = 'About me';
   static const String aboutBefore = 'Building ideas into';
   static const String aboutHighlight = 'powerful mobile apps.';
+  static const String aboutBioLead =
+      'I build mobile apps people actually use, and I take them from first idea to live on the App Store and Google Play.';
   static const String aboutBio =
-      'Flutter developer with 5+ years of experience across full-time, freelance, and remote work building cross-platform mobile and web apps. I built and own Equipo Care from scratch with BLoC and Clean Architecture, direct UI/UX for Contigo, and automate store releases with GitHub Actions CI/CD.';
+      'I’m a Flutter developer with 4+ years of experience across full-time, freelance and remote work. At Equipo Health, I develop and maintain two live health apps and own one of them end to end: architecture, development, QA, UI/UX and store release.';
+  static const String aboutHelpHeading = 'What I help teams with';
+  static const List<String> aboutHelpPoints = [
+    'Cross-platform iOS and Android apps in Flutter and Dart, with one codebase for both',
+    'Clean, testable code using BLoC and Clean Architecture',
+    'Firebase (Auth, Firestore) and REST API integration for secure login and real-time data',
+    'Faster, more reliable releases with GitHub Actions CI/CD',
+    'Polished, user-friendly interfaces, including home screen widgets for Android and iOS',
+  ];
+  static const String aboutDesignNote =
+      'I enjoy working where design meets engineering. I’ve worked closely with UI/UX and backend teams in agile settings, and I spent 2+ years freelancing remotely on Flutter projects, so I’m comfortable working independently and communicating clearly.';
+  static const String aboutCoreTechHeading = 'Core tech';
+  static const List<String> aboutCoreTech = [
+    'Flutter',
+    'Dart',
+    'BLoC',
+    'Provider',
+    'Riverpod',
+    'Firebase',
+    'REST APIs',
+    'GitHub Actions',
+    'Angular',
+    'TypeScript',
+    'Java',
+    'Python',
+    'Figma',
+  ];
+  static const String aboutAvailability =
+      'I’m open to new opportunities in mobile and software engineering. Feel free to message me.';
 
   static const List<StatItem> aboutStats = [
-    StatItem(Icons.schedule, 'Experience', '5+ Years'),
+    StatItem(Icons.schedule, 'Experience', '4+ Years'),
     StatItem(Icons.phone_iphone, 'Live apps', '2'),
     StatItem(Icons.terminal, 'Projects', '6+'),
     StatItem(Icons.place_outlined, 'Based in', 'Trivandrum, India'),
