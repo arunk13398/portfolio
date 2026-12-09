@@ -59,6 +59,40 @@ abstract final class PortfolioLinks {
     return Uri.https('mail.google.com', '/mail/', params).toString();
   }
 
+  static String gmailAppUrl({
+    String subject = 'Portfolio enquiry',
+    String body = '',
+  }) {
+    final query = <String, String>{
+      'to': emailAddress,
+      'subject': subject,
+      if (body.isNotEmpty) 'body': body,
+    };
+    return Uri(
+      scheme: 'googlegmail',
+      host: '',
+      path: '/co',
+      queryParameters: query,
+    ).toString();
+  }
+
+  static String gmailAndroidIntentUrl({
+    String subject = 'Portfolio enquiry',
+    String body = '',
+  }) {
+    final webFallback = gmailComposeUrl(subject: subject, body: body);
+    final query = Uri(
+      queryParameters: <String, String>{
+        'to': emailAddress,
+        'subject': subject,
+        if (body.isNotEmpty) 'body': body,
+      },
+    ).query;
+    return 'intent://co?$query'
+        '#Intent;scheme=googlegmail;package=com.google.android.gm;'
+        'S.browser_fallback_url=${Uri.encodeComponent(webFallback)};end';
+  }
+
   static String mailtoUrl({
     String subject = 'Portfolio enquiry',
     String body = '',
@@ -510,6 +544,7 @@ abstract final class PortfolioData {
       SkillChipData('Native Languages'),
       SkillChipData('Home Widgets'),
       SkillChipData('QR Scanner'),
+      SkillChipData('Deep Linking'),
       SkillChipData('Play & App Store'),
     ]),
     SkillCategoryItem(Icons.layers_outlined, 'Architecture & Web', [

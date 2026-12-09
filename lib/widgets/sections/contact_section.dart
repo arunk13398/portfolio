@@ -51,7 +51,7 @@ class ContactSection extends StatelessWidget {
           children: [
             GradButton(
               'Contact via Gmail ↗',
-              () => openExternalUrl(PortfolioLinks.gmailComposeUrl()),
+              openGmailCompose,
               leadingIcon: Icons.mail_outline,
             ),
             GradButton(

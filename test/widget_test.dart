@@ -1,6 +1,7 @@
 import 'dart:ui' show PointerDeviceKind;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:arun_portfolio/data/portfolio_data.dart';
 import 'package:arun_portfolio/main.dart';
 import 'package:arun_portfolio/widgets/common/mouse_pointer_overlay.dart';
 import 'package:arun_portfolio/widgets/common/moving_highlight.dart';
@@ -33,6 +34,15 @@ void main() {
     expect(find.text('Hive'), findsOneWidget);
     expect(find.text('Crashlytics'), findsOneWidget);
     expect(find.text('QR Scanner'), findsOneWidget);
+    expect(find.text('Deep Linking'), findsOneWidget);
+    expect(PortfolioLinks.gmailAppUrl(), startsWith('googlegmail:///co?'));
+    expect(
+      PortfolioLinks.gmailAndroidIntentUrl(),
+      allOf(
+        contains('package=com.google.android.gm'),
+        contains('S.browser_fallback_url='),
+      ),
+    );
     expect(find.text('Objective-C'), findsOneWidget);
     expect(find.text('4+ Years'), findsOneWidget);
     expect(find.text('Freelance Flutter Developer'), findsOneWidget);
