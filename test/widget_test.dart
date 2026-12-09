@@ -116,7 +116,7 @@ void main() {
     expect(certCard.width, greaterThan(340));
   });
 
-  testWidgets('Tapping character cycles speech bubble text',
+  testWidgets('Tapping character keeps Hi speech bubble text',
       (WidgetTester tester) async {
     tester.view.physicalSize = const Size(1280, 900);
     tester.view.devicePixelRatio = 1.0;
@@ -129,7 +129,7 @@ void main() {
     expect(find.text('Hi, I’m Arun! 👋'), findsOneWidget);
     await tester.tap(find.byType(TiltCharacter));
     await tester.pump(const Duration(milliseconds: 100));
-    expect(find.text('Flutter dev from Kerala 🇮🇳'), findsOneWidget);
+    expect(find.text('Hi, I’m Arun! 👋'), findsOneWidget);
 
     // Advance past the speech auto-hide timer to avoid pending timer assertions.
     await tester.pump(const Duration(seconds: 2));

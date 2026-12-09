@@ -233,10 +233,6 @@ abstract final class PortfolioData {
 
   static const List<String> characterSpeechLines = [
     'Hi, I’m Arun! 👋',
-    'Flutter dev from Kerala 🇮🇳',
-    '4+ years, 2 live apps 📱',
-    'Let’s build something great 🚀',
-    'See my work below ↓',
   ];
 
   // About section
