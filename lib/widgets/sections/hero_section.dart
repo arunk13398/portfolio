@@ -259,6 +259,7 @@ class _HeroHighlightCardState extends State<_HeroHighlightCard> {
           padding: const EdgeInsets.all(14),
           onTap: widget.onTap,
           hoverHighlight: true,
+          hoverBorderColor: AppColors.accentWarm.withValues(alpha: 0.75),
           child: Row(
             children: [
               IconTile(

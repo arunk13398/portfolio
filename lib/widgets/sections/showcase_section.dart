@@ -36,6 +36,7 @@ class ShowcaseSection extends StatelessWidget {
             padding: EdgeInsets.only(top: i == 0 ? 32 : 28),
             child: ScrollReveal(
               child: ShowcaseRow(
+                index: i + 1,
                 item: PortfolioData.showcaseItems[i],
                 reversed: i.isOdd,
               ),
@@ -47,11 +48,13 @@ class ShowcaseSection extends StatelessWidget {
 }
 
 class ShowcaseRow extends StatefulWidget {
+  final int index;
   final ShowcaseItem item;
   final bool reversed;
 
   const ShowcaseRow({
     super.key,
+    required this.index,
     required this.item,
     required this.reversed,
   });
@@ -68,9 +71,10 @@ class _ShowcaseRowState extends State<ShowcaseRow> {
     final item = widget.item;
     final wide = AppLayout.isWide(context);
     final isLive = item.tag.toLowerCase().contains('live');
-    final angle = _hovered ? 0.025 : 0.055;
-    final leftDy = _hovered ? -12.0 : -8.0;
-    final rightDy = _hovered ? 18.0 : 12.0;
+    final indexLabel = widget.index.toString().padLeft(2, '0');
+    final angle = _hovered ? 0.012 : 0.032;
+    final leftDy = _hovered ? -10.0 : -6.0;
+    final rightDy = _hovered ? 14.0 : 10.0;
 
     final mockups = item.screenshotAssets.length >= 2
         ? (
@@ -95,31 +99,34 @@ class _ShowcaseRowState extends State<ShowcaseRow> {
           height: 360,
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(22),
-            border: Border.all(
-              color: _hovered ? AppColors.borderHover : AppColors.line,
+            gradient: RadialGradient(
+              radius: 0.85,
+              colors: [
+                AppColors.accent.withValues(alpha: _hovered ? 0.20 : 0.12),
+                Colors.transparent,
+              ],
             ),
-            gradient: AppColors.showcaseRadial,
           ),
           child: Center(
             child: FittedBox(
               fit: BoxFit.scaleDown,
               child: AnimatedScale(
-                scale: _hovered ? 1.03 : 1.0,
-                duration: const Duration(milliseconds: 220),
+                scale: _hovered ? 1.025 : 1.0,
+                duration: const Duration(milliseconds: 260),
                 curve: Curves.easeOutCubic,
                 child: Padding(
                   padding: const EdgeInsets.symmetric(
-                    horizontal: 20,
-                    vertical: 18,
+                    horizontal: 18,
+                    vertical: 16,
                   ),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       mockups.$1,
                       AnimatedContainer(
-                        duration: const Duration(milliseconds: 220),
+                        duration: const Duration(milliseconds: 260),
                         curve: Curves.easeOutCubic,
-                        width: _hovered ? 22 : 16,
+                        width: _hovered ? 24 : 18,
                       ),
                       mockups.$2,
                     ],
@@ -136,28 +143,31 @@ class _ShowcaseRowState extends State<ShowcaseRow> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Row(
-          mainAxisSize: MainAxisSize.min,
           children: [
             Container(
-              width: 7,
-              height: 7,
+              width: 6,
+              height: 6,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 color: isLive ? AppColors.accentWarm : AppColors.accent,
-                boxShadow: [
-                  BoxShadow(
-                    color: (isLive ? AppColors.accentWarm : AppColors.accent)
-                        .withValues(alpha: 0.6),
-                    blurRadius: 6,
-                  ),
-                ],
               ),
             ),
             const SizedBox(width: 8),
             Text(
               item.tag.toUpperCase(),
               style: AppTypography.sectionTag.copyWith(
-                color: isLive ? AppColors.accentWarm : AppColors.accent,
+                color: isLive ? AppColors.accentWarm : AppColors.muted,
+                letterSpacing: 1.4,
+              ),
+            ),
+            const Spacer(),
+            Text(
+              indexLabel,
+              style: TextStyle(
+                fontSize: 22,
+                fontWeight: FontWeight.w800,
+                letterSpacing: 1,
+                color: Colors.white.withValues(alpha: 0.14),
               ),
             ),
           ],
@@ -167,19 +177,19 @@ class _ShowcaseRowState extends State<ShowcaseRow> {
           children: [
             if (item.iconAsset != null) ...[
               Container(
-                width: 48,
-                height: 48,
+                width: 46,
+                height: 46,
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(14),
+                  borderRadius: BorderRadius.circular(13),
                   border: Border.all(
-                    color: Colors.white.withValues(alpha: 0.16),
+                    color: Colors.white.withValues(alpha: 0.18),
                   ),
                   color: Colors.white,
-                  boxShadow: const [
+                  boxShadow: [
                     BoxShadow(
-                      color: AppColors.phoneShadow,
-                      blurRadius: 14,
-                      offset: Offset(0, 6),
+                      color: Colors.black.withValues(alpha: 0.32),
+                      blurRadius: 16,
+                      offset: const Offset(0, 8),
                     ),
                   ],
                 ),
@@ -189,14 +199,32 @@ class _ShowcaseRowState extends State<ShowcaseRow> {
               const SizedBox(width: 14),
             ],
             Expanded(
-              child: Text(item.title, style: AppTypography.showcaseTitle),
+              child: Text(
+                item.title,
+                style: AppTypography.showcaseTitle.copyWith(
+                  fontSize: 28,
+                  letterSpacing: -0.4,
+                ),
+              ),
             ),
           ],
         ),
-        const SizedBox(height: 10),
+        const SizedBox(height: 14),
+        Container(
+          width: 44,
+          height: 2,
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(2),
+            gradient: AppColors.accentGradient,
+          ),
+        ),
+        const SizedBox(height: 14),
         Text(
           item.description,
-          style: AppTypography.bodyMuted.copyWith(height: 1.58),
+          style: AppTypography.bodyMuted.copyWith(
+            height: 1.62,
+            color: const Color(0xFFBBD0E6),
+          ),
         ),
         const SizedBox(height: 16),
         for (final bullet in item.bullets)
@@ -205,38 +233,38 @@ class _ShowcaseRowState extends State<ShowcaseRow> {
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Padding(
-                  padding: EdgeInsets.only(top: 3),
-                  child: Icon(
-                    Icons.check_circle_outline,
-                    size: 15,
-                    color: AppColors.accentWarm,
+                Padding(
+                  padding: const EdgeInsets.only(top: 8),
+                  child: Container(
+                    width: 5,
+                    height: 5,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: AppColors.accentWarm.withValues(alpha: 0.85),
+                    ),
                   ),
                 ),
-                const SizedBox(width: 9),
+                const SizedBox(width: 11),
                 Expanded(
                   child: Text(
                     bullet,
                     style: const TextStyle(
-                      color: Color(0xFFD0DEEE),
-                      height: 1.48,
+                      color: Color(0xFFD6E3F0),
+                      height: 1.5,
                     ),
                   ),
                 ),
               ],
             ),
           ),
-        const SizedBox(height: 12),
+        const SizedBox(height: 14),
         Wrap(
           spacing: 7,
           runSpacing: 7,
-          children: [
-            for (var j = 0; j < item.tags.length; j++)
-              SkillChip(item.tags[j], highlighted: j == 0),
-          ],
+          children: [for (final tag in item.tags) SkillChip(tag)],
         ),
         if (item.actions.isNotEmpty) ...[
-          const SizedBox(height: 20),
+          const SizedBox(height: 22),
           Wrap(
             spacing: 12,
             runSpacing: 12,
@@ -261,8 +289,8 @@ class _ShowcaseRowState extends State<ShowcaseRow> {
     ];
 
     return GlassCard(
-      padding: EdgeInsets.all(wide ? 32 : 22),
-      radius: 28,
+      padding: EdgeInsets.all(wide ? 36 : 22),
+      radius: 24,
       hoverHighlight: true,
       child: wide
           ? Row(
@@ -466,22 +494,27 @@ class StoreScreenshotCard extends StatelessWidget {
       height: 294,
       decoration: BoxDecoration(
         color: AppColors.phoneSurface,
-        borderRadius: BorderRadius.circular(22),
+        borderRadius: BorderRadius.circular(20),
         border: Border.all(
-          color: Colors.white.withValues(alpha: 0.18),
-          width: 2,
+          color: Colors.white.withValues(alpha: 0.14),
+          width: 1,
         ),
-        boxShadow: const [
+        boxShadow: [
           BoxShadow(
-            color: AppColors.phoneShadow,
-            blurRadius: 30,
-            offset: Offset(0, 14),
+            color: Colors.black.withValues(alpha: 0.48),
+            blurRadius: 36,
+            offset: const Offset(0, 18),
+          ),
+          BoxShadow(
+            color: AppColors.accent.withValues(alpha: 0.12),
+            blurRadius: 24,
+            offset: const Offset(0, 4),
           ),
         ],
       ),
       clipBehavior: Clip.antiAlias,
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(19),
         child: Image.asset(
           assetPath,
           fit: BoxFit.cover,

@@ -96,6 +96,7 @@ class GlassCard extends StatefulWidget {
   final double radius;
   final VoidCallback? onTap;
   final bool hoverHighlight;
+  final Color? hoverBorderColor;
 
   const GlassCard({
     super.key,
@@ -104,6 +105,7 @@ class GlassCard extends StatefulWidget {
     this.radius = 20,
     this.onTap,
     this.hoverHighlight = false,
+    this.hoverBorderColor,
   });
 
   @override
@@ -140,28 +142,29 @@ class _GlassCardState extends State<GlassCard> {
         gradient: active
             ? RadialGradient(
                 center: _spot,
-                radius: 1.35,
+                radius: 1.4,
                 colors: [
-                  AppColors.accentWarm.withValues(alpha: 0.22),
-                  AppColors.accent.withValues(alpha: 0.16),
-                  AppColors.cardBgHover,
+                  AppColors.accent.withValues(alpha: 0.15),
+                  AppColors.accentWarm.withValues(alpha: 0.06),
+                  AppColors.cardBg,
                 ],
-                stops: const [0.0, 0.45, 1.0],
+                stops: const [0.0, 0.5, 1.0],
               )
             : null,
         borderRadius: BorderRadius.circular(widget.radius),
         border: Border.all(
           color: active
-              ? AppColors.accentWarm.withValues(alpha: 0.72)
+              ? (widget.hoverBorderColor ??
+                  Colors.white.withValues(alpha: 0.24))
               : AppColors.line,
-          width: active ? 1.3 : 1.0,
+          width: active && widget.hoverBorderColor != null ? 1.3 : 1.0,
         ),
         boxShadow: active
             ? [
                 BoxShadow(
-                  color: AppColors.accent.withValues(alpha: 0.26),
-                  blurRadius: 20,
-                  offset: const Offset(0, 6),
+                  color: Colors.black.withValues(alpha: 0.34),
+                  blurRadius: 28,
+                  offset: const Offset(0, 12),
                 ),
               ]
             : null,
