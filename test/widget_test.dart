@@ -35,10 +35,8 @@ void main() {
     expect(find.text('QR Scanner'), findsOneWidget);
     expect(find.text('Objective-C'), findsOneWidget);
     expect(find.text('4+ Years'), findsOneWidget);
-    expect(find.text('What I help teams with'), findsOneWidget);
-    expect(find.text('Core tech'), findsOneWidget);
     expect(find.text('Freelance Flutter Developer'), findsOneWidget);
-    expect(find.text('Angular'), findsNWidgets(2));
+    expect(find.text('Angular'), findsOneWidget);
     expect(find.text('VS Code'), findsOneWidget);
     expect(find.text('Raspberry Pi'), findsOneWidget);
     expect(find.text('App Store ↗'), findsNWidgets(2));

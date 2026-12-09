@@ -244,37 +244,9 @@ abstract final class PortfolioData {
   static const String aboutBefore = 'Building ideas into';
   static const String aboutHighlight = 'powerful mobile apps.';
   static const String aboutBioLead =
-      'I build mobile apps people actually use, and I take them from first idea to live on the App Store and Google Play.';
+      'I build cross-platform apps people actually use — from first idea to live on the App Store and Google Play.';
   static const String aboutBio =
-      'I’m a Flutter developer with 4+ years of experience across full-time, freelance and remote work. At Equipo Health, I develop and maintain two live health apps and own one of them end to end: architecture, development, QA, UI/UX and store release.';
-  static const String aboutHelpHeading = 'What I help teams with';
-  static const List<String> aboutHelpPoints = [
-    'Cross-platform iOS and Android apps in Flutter and Dart, with one codebase for both',
-    'Clean, testable code using BLoC and Clean Architecture',
-    'Firebase (Auth, Firestore) and REST API integration for secure login and real-time data',
-    'Faster, more reliable releases with GitHub Actions CI/CD',
-    'Polished, user-friendly interfaces, including home screen widgets for Android and iOS',
-  ];
-  static const String aboutDesignNote =
-      'I enjoy working where design meets engineering. I’ve worked closely with UI/UX and backend teams in agile settings, and I spent 2+ years freelancing remotely on Flutter projects, so I’m comfortable working independently and communicating clearly.';
-  static const String aboutCoreTechHeading = 'Core tech';
-  static const List<String> aboutCoreTech = [
-    'Flutter',
-    'Dart',
-    'BLoC',
-    'Provider',
-    'Riverpod',
-    'Firebase',
-    'REST APIs',
-    'GitHub Actions',
-    'Angular',
-    'TypeScript',
-    'Java',
-    'Python',
-    'Figma',
-  ];
-  static const String aboutAvailability =
-      'I’m open to new opportunities in mobile and software engineering. Feel free to message me.';
+      'With 4+ years across full-time work, 2+ years of remote freelancing, and agile product teams, I enjoy working where UI/UX design meets engineering. At Equipo Health, I maintain two live health apps and own Equipo Care end to end across architecture, QA, and store release.';
 
   static const List<StatItem> aboutStats = [
     StatItem(Icons.schedule, 'Experience', '4+ Years'),
