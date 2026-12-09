@@ -33,7 +33,7 @@ class ShowcaseSection extends StatelessWidget {
         ),
         for (var i = 0; i < PortfolioData.showcaseItems.length; i++)
           Padding(
-            padding: const EdgeInsets.only(top: 56),
+            padding: EdgeInsets.only(top: i == 0 ? 32 : 28),
             child: ScrollReveal(
               child: ShowcaseRow(
                 item: PortfolioData.showcaseItems[i],
@@ -46,7 +46,7 @@ class ShowcaseSection extends StatelessWidget {
   }
 }
 
-class ShowcaseRow extends StatelessWidget {
+class ShowcaseRow extends StatefulWidget {
   final ShowcaseItem item;
   final bool reversed;
 
@@ -57,42 +57,74 @@ class ShowcaseRow extends StatelessWidget {
   });
 
   @override
+  State<ShowcaseRow> createState() => _ShowcaseRowState();
+}
+
+class _ShowcaseRowState extends State<ShowcaseRow> {
+  bool _hovered = false;
+
+  @override
   Widget build(BuildContext context) {
+    final item = widget.item;
+    final wide = AppLayout.isWide(context);
+    final isLive = item.tag.toLowerCase().contains('live');
+    final angle = _hovered ? 0.025 : 0.055;
+    final leftDy = _hovered ? -12.0 : -8.0;
+    final rightDy = _hovered ? 18.0 : 12.0;
+
     final mockups = item.screenshotAssets.length >= 2
         ? (
             StoreScreenshotCard(
               assetPath: item.screenshotAssets[0],
-              angle: -0.06,
-              dy: -16,
+              angle: -angle,
+              dy: leftDy,
             ),
             StoreScreenshotCard(
               assetPath: item.screenshotAssets[1],
-              angle: 0.06,
-              dy: 22,
+              angle: angle,
+              dy: rightDy,
             ),
           )
-        : _buildMockupPair(item.mockupKind);
+        : _buildMockupPair(item.mockupKind, angle, leftDy, rightDy);
 
     final visual = RepaintBoundary(
-      child: Container(
-        height: 380,
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(28),
-          border: Border.all(color: AppColors.line),
-          gradient: AppColors.showcaseRadial,
-        ),
-        child: Center(
-          child: FittedBox(
-            fit: BoxFit.scaleDown,
-            child: Padding(
-              padding: const EdgeInsets.all(16),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  mockups.$1,
-                  const SizedBox(width: 16),
-                  mockups.$2,
-                ],
+      child: MouseRegion(
+        onEnter: (_) => setState(() => _hovered = true),
+        onExit: (_) => setState(() => _hovered = false),
+        child: Container(
+          height: 360,
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(22),
+            border: Border.all(
+              color: _hovered ? AppColors.borderHover : AppColors.line,
+            ),
+            gradient: AppColors.showcaseRadial,
+          ),
+          child: Center(
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: AnimatedScale(
+                scale: _hovered ? 1.03 : 1.0,
+                duration: const Duration(milliseconds: 220),
+                curve: Curves.easeOutCubic,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 20,
+                    vertical: 18,
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      mockups.$1,
+                      AnimatedContainer(
+                        duration: const Duration(milliseconds: 220),
+                        curve: Curves.easeOutCubic,
+                        width: _hovered ? 22 : 16,
+                      ),
+                      mockups.$2,
+                    ],
+                  ),
+                ),
               ),
             ),
           ),
@@ -103,44 +135,108 @@ class ShowcaseRow extends StatelessWidget {
     final details = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          item.tag.toUpperCase(),
-          style: AppTypography.sectionTag,
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              width: 7,
+              height: 7,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: isLive ? AppColors.accentWarm : AppColors.accent,
+                boxShadow: [
+                  BoxShadow(
+                    color: (isLive ? AppColors.accentWarm : AppColors.accent)
+                        .withValues(alpha: 0.6),
+                    blurRadius: 6,
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(width: 8),
+            Text(
+              item.tag.toUpperCase(),
+              style: AppTypography.sectionTag.copyWith(
+                color: isLive ? AppColors.accentWarm : AppColors.accent,
+              ),
+            ),
+          ],
         ),
-        const SizedBox(height: 10),
+        const SizedBox(height: 12),
         Row(
           children: [
             if (item.iconAsset != null) ...[
               Container(
-                width: 44,
-                height: 44,
+                width: 48,
+                height: 48,
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: AppColors.line),
+                  borderRadius: BorderRadius.circular(14),
+                  border: Border.all(
+                    color: Colors.white.withValues(alpha: 0.16),
+                  ),
                   color: Colors.white,
+                  boxShadow: const [
+                    BoxShadow(
+                      color: AppColors.phoneShadow,
+                      blurRadius: 14,
+                      offset: Offset(0, 6),
+                    ),
+                  ],
                 ),
                 clipBehavior: Clip.antiAlias,
                 child: Image.asset(item.iconAsset!, fit: BoxFit.cover),
               ),
-              const SizedBox(width: 12),
+              const SizedBox(width: 14),
             ],
             Expanded(
               child: Text(item.title, style: AppTypography.showcaseTitle),
             ),
           ],
         ),
-        const SizedBox(height: 8),
-        Text(item.description, style: AppTypography.bodyMuted),
-        const SizedBox(height: 14),
-        for (final bullet in item.bullets) BulletPoint(bullet),
         const SizedBox(height: 10),
+        Text(
+          item.description,
+          style: AppTypography.bodyMuted.copyWith(height: 1.58),
+        ),
+        const SizedBox(height: 16),
+        for (final bullet in item.bullets)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Padding(
+                  padding: EdgeInsets.only(top: 3),
+                  child: Icon(
+                    Icons.check_circle_outline,
+                    size: 15,
+                    color: AppColors.accentWarm,
+                  ),
+                ),
+                const SizedBox(width: 9),
+                Expanded(
+                  child: Text(
+                    bullet,
+                    style: const TextStyle(
+                      color: Color(0xFFD0DEEE),
+                      height: 1.48,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        const SizedBox(height: 12),
         Wrap(
-          spacing: 6,
-          runSpacing: 6,
-          children: [for (final tag in item.tags) SkillChip(tag)],
+          spacing: 7,
+          runSpacing: 7,
+          children: [
+            for (var j = 0; j < item.tags.length; j++)
+              SkillChip(item.tags[j], highlighted: j == 0),
+          ],
         ),
         if (item.actions.isNotEmpty) ...[
-          const SizedBox(height: 18),
+          const SizedBox(height: 20),
           Wrap(
             spacing: 12,
             runSpacing: 12,
@@ -158,45 +254,59 @@ class ShowcaseRow extends StatelessWidget {
       ],
     );
 
-    if (!AppLayout.isWide(context)) {
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          visual,
-          const SizedBox(height: 24),
-          details,
-        ],
-      );
-    }
-
-    final children = [
+    final rowChildren = [
       Expanded(flex: 11, child: visual),
-      const SizedBox(width: 44),
+      const SizedBox(width: 36),
       Expanded(flex: 10, child: details),
     ];
-    return Row(children: reversed ? children.reversed.toList() : children);
+
+    return GlassCard(
+      padding: EdgeInsets.all(wide ? 32 : 22),
+      radius: 28,
+      hoverHighlight: true,
+      child: wide
+          ? Row(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: widget.reversed
+                  ? rowChildren.reversed.toList()
+                  : rowChildren,
+            )
+          : Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                visual,
+                const SizedBox(height: 24),
+                details,
+              ],
+            ),
+    );
   }
 
-  (Widget, Widget) _buildMockupPair(ShowcaseMockupKind kind) {
+  (Widget, Widget) _buildMockupPair(
+    ShowcaseMockupKind kind,
+    double angle,
+    double leftDy,
+    double rightDy,
+  ) {
     switch (kind) {
       case ShowcaseMockupKind.equipoCare:
         return (
-          const MiniPhone(
+          MiniPhone(
             title: 'Equipo Care',
-            angle: -0.07,
-            dy: -18,
-            children: [
+            angle: -angle,
+            dy: leftDy,
+            children: const [
               _MockGradBox('Next appointment', 'Tomorrow, 10:30'),
               _MockLineRow('Care plan', '›'),
               _MockLineRow('Reminders', '›'),
               _MockLineRow('Messages', '›'),
             ],
           ),
-          const MiniPhone(
+          MiniPhone(
             title: 'Today',
-            angle: 0.07,
-            dy: 26,
-            children: [
+            angle: angle,
+            dy: rightDy,
+            children: const [
               _MockLineRow('● Morning check-in', '✓'),
               _MockLineRow('● Medication', '✓'),
               _MockLineRow('● Evening review', '•••'),
@@ -206,22 +316,22 @@ class ShowcaseRow extends StatelessWidget {
         );
       case ShowcaseMockupKind.contigo:
         return (
-          const MiniPhone(
+          MiniPhone(
             title: 'Contigo',
-            angle: -0.07,
-            dy: -18,
-            children: [
+            angle: -angle,
+            dy: leftDy,
+            children: const [
               _MockGradBox('Welcome back', 'Hello 👋'),
               _MockLineRow('Updates', '›'),
               _MockLineRow('My account', '›'),
               _MockLineRow('Help', '›'),
             ],
           ),
-          const MiniPhone(
+          MiniPhone(
             title: 'Notifications',
-            angle: 0.07,
-            dy: 26,
-            children: [
+            angle: angle,
+            dy: rightDy,
+            children: const [
               _MockBubble('New update available'),
               _MockBubble('Reminder for today'),
               _MockBubble('Got it', isMe: true),
@@ -230,22 +340,22 @@ class ShowcaseRow extends StatelessWidget {
         );
       case ShowcaseMockupKind.spenderPro:
         return (
-          const MiniPhone(
+          MiniPhone(
             title: 'Spender Pro',
-            angle: -0.07,
-            dy: -18,
-            children: [
+            angle: -angle,
+            dy: leftDy,
+            children: const [
               _MockGradBox('Balance', '₹ 42,580'),
               _MockLineRow('Groceries', '₹ 3,200'),
               _MockLineRow('Travel', '₹ 1,850'),
               _MockBars(),
             ],
           ),
-          const MiniPhone(
+          MiniPhone(
             title: 'Budget plan',
-            angle: 0.07,
-            dy: 26,
-            children: [
+            angle: angle,
+            dy: rightDy,
+            children: const [
               _MockLineRow('Food', '70%'),
               _MockLineRow('Rent', '100%'),
               _MockLineRow('Fun', '35%'),
@@ -255,22 +365,22 @@ class ShowcaseRow extends StatelessWidget {
         );
       case ShowcaseMockupKind.ammabhoj:
         return (
-          const MiniPhone(
+          MiniPhone(
             title: 'AmmaBhoj',
-            angle: -0.07,
-            dy: -18,
-            children: [
+            angle: -angle,
+            dy: leftDy,
+            children: const [
               _MockGradBox('Today’s Kitchen', 'Fresh Home Meals'),
               _MockLineRow('South Indian Thali', '₹ 120'),
               _MockLineRow('Homemade Biryani', '₹ 180'),
               _MockLineRow('Chapati & Curry', '₹ 95'),
             ],
           ),
-          const MiniPhone(
+          MiniPhone(
             title: 'Order Tracking',
-            angle: 0.07,
-            dy: 26,
-            children: [
+            angle: angle,
+            dy: rightDy,
+            children: const [
               _MockLineRow('● Chef Accepted', '✓'),
               _MockLineRow('● Freshly Prepared', '✓'),
               _MockLineRow('● Out for Delivery', '•••'),
@@ -280,22 +390,22 @@ class ShowcaseRow extends StatelessWidget {
         );
       case ShowcaseMockupKind.spread:
         return (
-          const MiniPhone(
+          MiniPhone(
             title: 'Campus chat',
-            angle: -0.07,
-            dy: -18,
-            children: [
+            angle: -angle,
+            dy: leftDy,
+            children: const [
               _MockBubble('Fest meeting at 4?'),
               _MockBubble('Yes, see you there', isMe: true),
               _MockBubble('Bring the posters'),
               _MockBubble('On it 👍', isMe: true),
             ],
           ),
-          const MiniPhone(
+          MiniPhone(
             title: 'Events',
-            angle: 0.07,
-            dy: 26,
-            children: [
+            angle: angle,
+            dy: rightDy,
+            children: const [
               _MockGradBox('Tech Fest', '12 Dec'),
               _MockLineRow('Hackathon', 'RSVP'),
               _MockLineRow('Workshop', 'RSVP'),
@@ -304,22 +414,22 @@ class ShowcaseRow extends StatelessWidget {
         );
       case ShowcaseMockupKind.mCare:
         return (
-          const MiniPhone(
+          MiniPhone(
             title: 'M-Care',
-            angle: -0.07,
-            dy: -18,
-            children: [
+            angle: -angle,
+            dy: leftDy,
+            children: const [
               _MockGradBox('Welcome', 'Mothers & women'),
               _MockLineRow('♥ Health tips'),
               _MockLineRow('⌖ Nearby help'),
               _MockLineRow('☎ Support'),
             ],
           ),
-          const MiniPhone(
+          MiniPhone(
             title: 'Resources',
-            angle: 0.07,
-            dy: 26,
-            children: [
+            angle: angle,
+            dy: rightDy,
+            children: const [
               _MockLineRow('Prenatal care', '›'),
               _MockLineRow('Nutrition', '›'),
               _MockLineRow('Community', '›'),
@@ -345,34 +455,37 @@ class StoreScreenshotCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Transform.translate(
-      offset: Offset(0, dy),
-      child: Transform.rotate(
-        angle: angle,
-        child: Container(
-          width: 174,
-          height: 310,
-          decoration: BoxDecoration(
-            color: AppColors.phoneSurface,
-            borderRadius: BorderRadius.circular(24),
-            border: Border.all(color: AppColors.phoneBezel, width: 4),
-            boxShadow: const [
-              BoxShadow(
-                color: AppColors.phoneShadow,
-                blurRadius: 36,
-                offset: Offset(0, 18),
-              ),
-            ],
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 220),
+      curve: Curves.easeOutCubic,
+      transform: Matrix4.identity()
+        ..translateByDouble(0.0, dy, 0.0, 1.0)
+        ..rotateZ(angle),
+      transformAlignment: Alignment.center,
+      width: 162,
+      height: 294,
+      decoration: BoxDecoration(
+        color: AppColors.phoneSurface,
+        borderRadius: BorderRadius.circular(22),
+        border: Border.all(
+          color: Colors.white.withValues(alpha: 0.18),
+          width: 2,
+        ),
+        boxShadow: const [
+          BoxShadow(
+            color: AppColors.phoneShadow,
+            blurRadius: 30,
+            offset: Offset(0, 14),
           ),
-          clipBehavior: Clip.antiAlias,
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(20),
-            child: Image.asset(
-              assetPath,
-              fit: BoxFit.cover,
-              alignment: Alignment.topCenter,
-            ),
-          ),
+        ],
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(20),
+        child: Image.asset(
+          assetPath,
+          fit: BoxFit.cover,
+          alignment: Alignment.topCenter,
         ),
       ),
     );
@@ -396,45 +509,45 @@ class MiniPhone extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Transform.translate(
-      offset: Offset(0, dy),
-      child: Transform.rotate(
-        angle: angle,
-        child: Container(
-          width: 160,
-          height: 310,
-          padding: const EdgeInsets.fromLTRB(10, 14, 10, 10),
-          clipBehavior: Clip.hardEdge,
-          decoration: BoxDecoration(
-            color: AppColors.phoneSurface,
-            borderRadius: BorderRadius.circular(26),
-            border: Border.all(color: AppColors.phoneBezel, width: 5),
-            boxShadow: const [
-              BoxShadow(
-                color: AppColors.phoneShadow,
-                blurRadius: 40,
-                offset: Offset(0, 20),
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 220),
+      curve: Curves.easeOutCubic,
+      transform: Matrix4.identity()
+        ..translateByDouble(0.0, dy, 0.0, 1.0)
+        ..rotateZ(angle),
+      transformAlignment: Alignment.center,
+      width: 158,
+      height: 294,
+      padding: const EdgeInsets.fromLTRB(10, 14, 10, 10),
+      clipBehavior: Clip.hardEdge,
+      decoration: BoxDecoration(
+        color: AppColors.phoneSurface,
+        borderRadius: BorderRadius.circular(24),
+        border: Border.all(color: AppColors.phoneBezel, width: 3.5),
+        boxShadow: const [
+          BoxShadow(
+            color: AppColors.phoneShadow,
+            blurRadius: 34,
+            offset: Offset(0, 16),
+          ),
+        ],
+      ),
+      child: SingleChildScrollView(
+        physics: const NeverScrollableScrollPhysics(),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const SizedBox(height: 10),
+            Text(
+              title,
+              style: const TextStyle(
+                fontWeight: FontWeight.w700,
+                fontSize: 12,
               ),
-            ],
-          ),
-          child: SingleChildScrollView(
-            physics: const NeverScrollableScrollPhysics(),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const SizedBox(height: 10),
-                Text(
-                  title,
-                  style: const TextStyle(
-                    fontWeight: FontWeight.w700,
-                    fontSize: 12,
-                  ),
-                ),
-                const SizedBox(height: 8),
-                ...children,
-              ],
             ),
-          ),
+            const SizedBox(height: 8),
+            ...children,
+          ],
         ),
       ),
     );
