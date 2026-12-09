@@ -1,9 +1,11 @@
+import 'dart:math' as math;
 import 'dart:ui';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:arun_portfolio/data/portfolio_data.dart';
 import 'package:arun_portfolio/theme/app_theme.dart';
 import 'package:arun_portfolio/widgets/common/moving_highlight.dart';
+import 'package:arun_portfolio/widgets/common/portfolio_primitives.dart';
 
 /// Sticky frosted-glass navigation bar with active section indicator
 /// and scroll progress hairline.
@@ -34,42 +36,54 @@ class StickyNavBar extends StatelessWidget {
             ),
             child: Stack(
               children: [
-                Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: AppLayout.horizontalPadding,
-                  ),
-                  child: Center(
-                    child: ConstrainedBox(
-                      constraints: const BoxConstraints(
-                        maxWidth: AppLayout.maxContentWidth,
+                Column(
+                  children: [
+                    Container(
+                      height: 34,
+                      width: double.infinity,
+                      alignment: Alignment.center,
+                      decoration: const BoxDecoration(
+                        border: Border(bottom: BorderSide(color: AppColors.line)),
                       ),
-                      child: Row(
-                        children: [
-                          InkWell(
-                            onTap: () => onNavigate(SectionIds.top),
-                            borderRadius: BorderRadius.circular(8),
-                            child: const Padding(
-                              padding: EdgeInsets.symmetric(
-                                horizontal: 4,
-                                vertical: 6,
-                              ),
-                              child: Row(
-                                children: [
-                                  FlutterLogo(size: 26),
-                                  SizedBox(width: 10),
-                                  Text(
-                                    PortfolioData.brandName,
-                                    style: TextStyle(
-                                      fontWeight: FontWeight.w800,
-                                      letterSpacing: 0.5,
-                                      fontSize: 16,
+                      child: const BuiltWithFlutterBadge(compact: true),
+                    ),
+                    Expanded(
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: AppLayout.horizontalPadding,
+                        ),
+                        child: Center(
+                          child: ConstrainedBox(
+                            constraints: const BoxConstraints(
+                              maxWidth: AppLayout.maxContentWidth,
+                            ),
+                            child: Row(
+                              children: [
+                                InkWell(
+                                  onTap: () => onNavigate(SectionIds.top),
+                                  borderRadius: BorderRadius.circular(8),
+                                  child: const Padding(
+                                    padding: EdgeInsets.symmetric(
+                                      horizontal: 4,
+                                      vertical: 6,
+                                    ),
+                                    child: Row(
+                                      children: [
+                                        FlutterLogo(size: 26),
+                                        SizedBox(width: 10),
+                                        Text(
+                                          PortfolioData.brandName,
+                                          style: TextStyle(
+                                            fontWeight: FontWeight.w800,
+                                            letterSpacing: 0.5,
+                                            fontSize: 16,
+                                          ),
+                                        ),
+                                      ],
                                     ),
                                   ),
-                                ],
-                              ),
-                            ),
-                          ),
-                          const Spacer(),
+                                ),
+                                const Spacer(),
                           if (wide)
                             ValueListenableBuilder<String>(
                               valueListenable: activeSection,
@@ -136,6 +150,9 @@ class StickyNavBar extends StatelessWidget {
                       ),
                     ),
                   ),
+                ),
+                    ),
+                  ],
                 ),
                 Positioned(
                   left: 0,
@@ -234,8 +251,38 @@ class _HireMeButton extends StatefulWidget {
   State<_HireMeButton> createState() => _HireMeButtonState();
 }
 
-class _HireMeButtonState extends State<_HireMeButton> {
+class _HireMeButtonState extends State<_HireMeButton>
+    with SingleTickerProviderStateMixin {
+  static const List<Color> _spectrumColors = [
+    AppColors.accent,
+    AppColors.accentWarm,
+    Color(0xFF7C4DFF),
+    Color(0xFFFF4D9D),
+    Color(0xFF54C5F8),
+    AppColors.accent,
+  ];
+
   bool _hovered = false;
+  late final AnimationController _spectrum = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 4200),
+  )..repeat();
+
+  @override
+  void dispose() {
+    _spectrum.dispose();
+    super.dispose();
+  }
+
+  Color _sampleSpectrum(double t) {
+    final scaled = (t % 1.0) * (_spectrumColors.length - 1);
+    final idx = scaled.floor();
+    return Color.lerp(
+      _spectrumColors[idx],
+      _spectrumColors[idx + 1],
+      scaled - idx,
+    )!;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -244,43 +291,68 @@ class _HireMeButtonState extends State<_HireMeButton> {
       onEnter: (_) => setState(() => _hovered = true),
       onExit: (_) => setState(() => _hovered = false),
       child: AnimatedScale(
-        scale: _hovered ? 1.03 : 1.0,
+        scale: _hovered ? 1.04 : 1.0,
         duration: const Duration(milliseconds: 140),
-        child: Container(
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(99),
-            boxShadow: [
-              BoxShadow(
-                color: AppColors.accent.withValues(alpha: _hovered ? 0.55 : 0.3),
-                blurRadius: _hovered ? 22 : 14,
-                offset: const Offset(0, 4),
-              ),
-            ],
-          ),
-          child: MovingHighlight(
-            borderRadius: 99,
-            child: InkWell(
-              onTap: widget.onTap,
-              borderRadius: BorderRadius.circular(99),
-              child: Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 22,
-                  vertical: 10,
-                ),
+        child: RepaintBoundary(
+          child: AnimatedBuilder(
+            animation: _spectrum,
+            builder: (context, child) {
+              final t = _spectrum.value;
+              final primary = _sampleSpectrum(t);
+              final secondary = _sampleSpectrum(t + 0.35);
+              return Container(
+                padding: const EdgeInsets.all(2),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(99),
-                  gradient: AppColors.pillGradient,
-                  border: Border.all(
-                    color: Colors.white.withValues(alpha: _hovered ? 0.35 : 0.16),
+                  gradient: SweepGradient(
+                    colors: _spectrumColors,
+                    transform: GradientRotation(t * 2 * math.pi),
+                  ),
+                  boxShadow: [
+                    BoxShadow(
+                      color: primary.withValues(alpha: _hovered ? 0.55 : 0.32),
+                      blurRadius: _hovered ? 22 : 14,
+                      offset: const Offset(-2, 3),
+                    ),
+                    BoxShadow(
+                      color: secondary.withValues(alpha: _hovered ? 0.45 : 0.24),
+                      blurRadius: _hovered ? 22 : 14,
+                      offset: const Offset(2, 3),
+                    ),
+                  ],
+                ),
+                child: MovingHighlight(
+                  borderRadius: 99,
+                  child: InkWell(
+                    onTap: widget.onTap,
+                    borderRadius: BorderRadius.circular(99),
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 21,
+                        vertical: 9,
+                      ),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(99),
+                        gradient: LinearGradient(
+                          begin: Alignment.topLeft,
+                          end: Alignment.bottomRight,
+                          colors: [
+                            Color.lerp(AppColors.buttonEnd, primary, 0.35)!,
+                            Color.lerp(AppColors.bgElevated, secondary, 0.42)!,
+                          ],
+                        ),
+                      ),
+                      child: child,
+                    ),
                   ),
                 ),
-                child: const Text(
-                  'Hire Me',
-                  style: TextStyle(
-                    fontWeight: FontWeight.w600,
-                    color: Colors.white,
-                  ),
-                ),
+              );
+            },
+            child: const Text(
+              'Hire Me',
+              style: TextStyle(
+                fontWeight: FontWeight.w600,
+                color: Colors.white,
               ),
             ),
           ),

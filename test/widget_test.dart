@@ -22,8 +22,8 @@ void main() {
     await tester.pump(const Duration(milliseconds: 100));
 
     expect(find.text('ARUN K'), findsOneWidget);
-    expect(find.byType(FlutterLogo), findsNWidgets(2));
-    expect(find.textContaining('Built with Flutter 3.47.9'), findsOneWidget);
+    expect(find.byType(FlutterLogo), findsNWidgets(3));
+    expect(find.textContaining('Built with Flutter 3.47.9'), findsNWidgets(2));
     expect(find.text('Hire Me'), findsOneWidget);
     expect(find.text('ABOUT'), findsOneWidget);
     expect(find.text('CONTACT'), findsWidgets);

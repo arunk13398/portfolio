@@ -163,51 +163,15 @@ class _PortfolioPageState extends State<PortfolioPage> {
                     decoration: const BoxDecoration(
                       border: Border(top: BorderSide(color: AppColors.line)),
                     ),
-                    child: Column(
+                    child: const Column(
                       children: [
-                        const Text(
+                        Text(
                           PortfolioData.footerText,
                           textAlign: TextAlign.center,
                           style: TextStyle(color: AppColors.muted, fontSize: 13),
                         ),
-                        const SizedBox(height: 12),
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 14,
-                            vertical: 7,
-                          ),
-                          decoration: BoxDecoration(
-                            color: AppColors.cardBg,
-                            borderRadius: BorderRadius.circular(999),
-                            border: Border.all(color: AppColors.line),
-                          ),
-                          child: const Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              FlutterLogo(size: 15),
-                              SizedBox(width: 8),
-                              Text.rich(
-                                TextSpan(
-                                  children: [
-                                    TextSpan(
-                                      text: 'Built with ',
-                                      style: TextStyle(color: AppColors.muted),
-                                    ),
-                                    TextSpan(
-                                      text:
-                                          'Flutter ${PortfolioData.builtWithFlutterVersion}',
-                                      style: TextStyle(
-                                        color: Colors.white,
-                                        fontWeight: FontWeight.w600,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                                style: TextStyle(fontSize: 12.5),
-                              ),
-                            ],
-                          ),
-                        ),
+                        SizedBox(height: 12),
+                        BuiltWithFlutterBadge(),
                       ],
                     ),
                   ),

@@ -61,7 +61,7 @@ abstract final class AppColors {
 /// Layout spacing and responsive breakpoint constants.
 abstract final class AppLayout {
   static const double maxContentWidth = 1120;
-  static const double navBarHeight = 68;
+  static const double navBarHeight = 96;
   static const double desktopBreakpoint = 900;
   static const double tabletBreakpoint = 640;
   static const double sectionVerticalPadding = 64;

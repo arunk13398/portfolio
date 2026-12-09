@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:arun_portfolio/data/portfolio_data.dart';
 import 'package:arun_portfolio/theme/app_theme.dart';
 import 'package:arun_portfolio/widgets/common/moving_highlight.dart';
 
@@ -388,6 +389,63 @@ class BulletPoint extends StatelessWidget {
               text,
               style: const TextStyle(color: AppColors.muted, height: 1.5),
             ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Pill badge displaying the Flutter SDK version used to build the portfolio.
+class BuiltWithFlutterBadge extends StatelessWidget {
+  final bool showLogo;
+  final bool showPrefix;
+  final bool compact;
+
+  const BuiltWithFlutterBadge({
+    super.key,
+    this.showLogo = true,
+    this.showPrefix = true,
+    this.compact = false,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: EdgeInsets.symmetric(
+        horizontal: compact ? 10 : 14,
+        vertical: compact ? 5 : 7,
+      ),
+      decoration: BoxDecoration(
+        color: AppColors.cardBg,
+        borderRadius: BorderRadius.circular(999),
+        border: Border.all(color: AppColors.line),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (showLogo) ...[
+            FlutterLogo(size: compact ? 13 : 15),
+            SizedBox(width: compact ? 6 : 8),
+          ],
+          Text.rich(
+            TextSpan(
+              children: [
+                if (showPrefix)
+                  const TextSpan(
+                    text: 'Built with ',
+                    style: TextStyle(color: AppColors.muted),
+                  ),
+                const TextSpan(
+                  text: 'Flutter ${PortfolioData.builtWithFlutterVersion}',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ],
+            ),
+            style: TextStyle(fontSize: compact ? 11.5 : 12.5),
           ),
         ],
       ),
