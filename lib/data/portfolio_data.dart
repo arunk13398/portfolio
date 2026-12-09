@@ -193,6 +193,7 @@ abstract final class PortfolioData {
   static const String pageTitle = 'Arun K – Flutter Developer';
   static const String footerText =
       '© 2026 Arun K · Trivandrum, Kerala, India';
+  static const String builtWithFlutterVersion = '3.47.9';
 
   static const List<NavLinkItem> navLinks = [
     NavLinkItem('About', SectionIds.about),
