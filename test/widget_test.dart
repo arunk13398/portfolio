@@ -42,6 +42,9 @@ void main() {
     expect(find.text('Website ↗'), findsNothing);
     expect(find.text('AmmaBhoj'), findsNWidgets(2));
     expect(find.text('Location Services'), findsNWidgets(2));
+    expect(find.text('Custom Widgets'), findsNWidgets(2));
+    expect(find.text('Offline & Secure'), findsNWidgets(2));
+    expect(find.text('Encryption'), findsNWidgets(2));
     expect(find.byType(StoreScreenshotCard), findsNWidgets(8));
     expect(find.byType(HeroSection), findsOneWidget);
     expect(find.byType(HeroFlutterBackdrop), findsOneWidget);

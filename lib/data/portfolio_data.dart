@@ -377,12 +377,20 @@ abstract final class PortfolioData {
       tag: 'Flutter · Dart',
       title: 'Spender Pro',
       description:
-          'A personal finance app to track income and expenses and plan monthly budgets.',
+          'An offline-first personal finance and expense tracker app built with custom Flutter widgets, secure local storage, and data encryption.',
       bullets: [
-        'Clean, glanceable dashboards',
+        'Custom analytics widgets for heatmaps, spending gauges, and budget tracking',
+        'Offline-first, secure local architecture with data encryption',
         'Currently in Google Play closed testing',
       ],
-      tags: ['Flutter', 'Dart'],
+      tags: [
+        'Flutter',
+        'Dart',
+        'Custom Widgets',
+        'Expense Tracker',
+        'Offline & Secure',
+        'Encryption',
+      ],
       mockupKind: ShowcaseMockupKind.spenderPro,
       screenshotAssets: [
         'assets/store/spender_pro_shot1.jpg',
@@ -453,8 +461,8 @@ abstract final class PortfolioData {
       category: 'Personal App',
       title: 'Spender Pro',
       description:
-          'Personal finance and budget-planning app for tracking income and expenses. In Google Play closed testing.',
-      tags: ['Flutter', 'Dart'],
+          'Offline-first personal finance and budget tracker featuring custom UI widgets, secure local storage, and encryption. In Google Play closed testing.',
+      tags: ['Flutter', 'Custom Widgets', 'Offline & Secure', 'Encryption'],
     ),
     ProjectItem(
       category: 'Freelance',
