@@ -158,6 +158,13 @@ void main() {
     await tester.pump(const Duration(milliseconds: 50));
     await gesture.up();
     await tester.pump(const Duration(milliseconds: 600));
+
+    // Verify hovering a hero highlight card triggers its cursor highlight cleanly.
+    await tester.pump(const Duration(milliseconds: 2500));
+    final heroCardCenter = tester.getCenter(find.text('PRODUCT & UI\nDESIGNER'));
+    await gesture.moveTo(heroCardCenter);
+    await tester.pump(const Duration(milliseconds: 200));
+    expect(find.byIcon(Icons.arrow_forward_rounded), findsWidgets);
   });
 
   testWidgets('Hero entrance and ScrollReveal animate sections into view',

@@ -141,27 +141,10 @@ class _HeroSectionState extends State<HeroSection>
             offset: const Offset(28, 0),
             child: Padding(
               padding: const EdgeInsets.only(bottom: 14),
-              child: GlassCard(
-                radius: 14,
-                padding: const EdgeInsets.all(14),
+              child: _HeroHighlightCard(
+                item: PortfolioData.heroHighlights[i],
                 onTap: () => widget.onNavigate(
                   PortfolioData.heroHighlights[i].targetSection,
-                ),
-                child: Row(
-                  children: [
-                    IconTile(PortfolioData.heroHighlights[i].icon, size: 44),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: Text(
-                        PortfolioData.heroHighlights[i].label,
-                        style: const TextStyle(
-                          fontWeight: FontWeight.w700,
-                          fontSize: 13,
-                          height: 1.35,
-                        ),
-                      ),
-                    ),
-                  ],
                 ),
               ),
             ),
@@ -244,6 +227,70 @@ class _HeroSectionState extends State<HeroSection>
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+class _HeroHighlightCard extends StatefulWidget {
+  final HeroHighlightItem item;
+  final VoidCallback onTap;
+
+  const _HeroHighlightCard({required this.item, required this.onTap});
+
+  @override
+  State<_HeroHighlightCard> createState() => _HeroHighlightCardState();
+}
+
+class _HeroHighlightCardState extends State<_HeroHighlightCard> {
+  bool _hovered = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return MouseRegion(
+      onEnter: (_) => setState(() => _hovered = true),
+      onExit: (_) => setState(() => _hovered = false),
+      child: AnimatedScale(
+        scale: _hovered ? 1.03 : 1.0,
+        duration: const Duration(milliseconds: 150),
+        curve: Curves.easeOut,
+        child: GlassCard(
+          radius: 14,
+          padding: const EdgeInsets.all(14),
+          onTap: widget.onTap,
+          hoverHighlight: true,
+          child: Row(
+            children: [
+              IconTile(
+                widget.item.icon,
+                size: 44,
+                highlighted: _hovered,
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: AnimatedDefaultTextStyle(
+                  duration: const Duration(milliseconds: 150),
+                  style: TextStyle(
+                    fontWeight: FontWeight.w700,
+                    fontSize: 13,
+                    height: 1.35,
+                    color: _hovered ? Colors.white : const Color(0xFFE6EEF8),
+                  ),
+                  child: Text(widget.item.label),
+                ),
+              ),
+              AnimatedOpacity(
+                opacity: _hovered ? 1.0 : 0.0,
+                duration: const Duration(milliseconds: 150),
+                child: const Icon(
+                  Icons.arrow_forward_rounded,
+                  size: 16,
+                  color: AppColors.accentWarm,
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }

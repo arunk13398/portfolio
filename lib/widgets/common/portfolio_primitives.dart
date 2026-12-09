@@ -112,24 +112,59 @@ class GlassCard extends StatefulWidget {
 
 class _GlassCardState extends State<GlassCard> {
   bool _hovered = false;
+  Alignment _spot = Alignment.center;
+
+  void _updateSpot(Offset localPosition) {
+    final box = context.findRenderObject();
+    if (box is! RenderBox || !box.hasSize) return;
+    final size = box.size;
+    if (size.width <= 0 || size.height <= 0) return;
+    final nx = (localPosition.dx / size.width).clamp(0.0, 1.0) * 2 - 1;
+    final ny = (localPosition.dy / size.height).clamp(0.0, 1.0) * 2 - 1;
+    setState(() {
+      _hovered = true;
+      _spot = Alignment(nx, ny);
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
     final enableHover = widget.hoverHighlight || widget.onTap != null;
+    final active = _hovered && enableHover;
     final box = AnimatedContainer(
       duration: const Duration(milliseconds: 180),
       curve: Curves.easeOut,
       padding: widget.padding,
       decoration: BoxDecoration(
-        color: _hovered && enableHover
-            ? AppColors.cardBgHover
-            : AppColors.cardBg,
+        color: active ? null : AppColors.cardBg,
+        gradient: active
+            ? RadialGradient(
+                center: _spot,
+                radius: 1.35,
+                colors: [
+                  AppColors.accentWarm.withValues(alpha: 0.22),
+                  AppColors.accent.withValues(alpha: 0.16),
+                  AppColors.cardBgHover,
+                ],
+                stops: const [0.0, 0.45, 1.0],
+              )
+            : null,
         borderRadius: BorderRadius.circular(widget.radius),
         border: Border.all(
-          color: _hovered && enableHover
-              ? AppColors.borderHover
+          color: active
+              ? AppColors.accentWarm.withValues(alpha: 0.72)
               : AppColors.line,
+          width: active ? 1.3 : 1.0,
         ),
+        boxShadow: active
+            ? [
+                BoxShadow(
+                  color: AppColors.accent.withValues(alpha: 0.26),
+                  blurRadius: 20,
+                  offset: const Offset(0, 6),
+                ),
+              ]
+            : null,
       ),
       child: widget.child,
     );
@@ -140,8 +175,12 @@ class _GlassCardState extends State<GlassCard> {
       cursor: widget.onTap != null
           ? SystemMouseCursors.click
           : SystemMouseCursors.basic,
-      onEnter: (_) => setState(() => _hovered = true),
-      onExit: (_) => setState(() => _hovered = false),
+      onEnter: (e) => _updateSpot(e.localPosition),
+      onHover: (e) => _updateSpot(e.localPosition),
+      onExit: (_) => setState(() {
+        _hovered = false;
+        _spot = Alignment.center;
+      }),
       child: widget.onTap != null
           ? InkWell(
               onTap: widget.onTap,
@@ -157,19 +196,35 @@ class _GlassCardState extends State<GlassCard> {
 class IconTile extends StatelessWidget {
   final IconData icon;
   final double size;
+  final bool highlighted;
 
-  const IconTile(this.icon, {super.key, this.size = 48});
+  const IconTile(
+    this.icon, {
+    super.key,
+    this.size = 48,
+    this.highlighted = false,
+  });
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 160),
       width: size,
       height: size,
       decoration: BoxDecoration(
-        color: AppColors.accentSoft,
+        color: highlighted
+            ? AppColors.accent.withValues(alpha: 0.34)
+            : AppColors.accentSoft,
         borderRadius: BorderRadius.circular(size * 0.29),
+        border: highlighted
+            ? Border.all(color: AppColors.accentWarm.withValues(alpha: 0.65))
+            : null,
       ),
-      child: Icon(icon, color: AppColors.accent, size: size * 0.5),
+      child: Icon(
+        icon,
+        color: highlighted ? AppColors.accentWarm : AppColors.accent,
+        size: size * 0.5,
+      ),
     );
   }
 }
