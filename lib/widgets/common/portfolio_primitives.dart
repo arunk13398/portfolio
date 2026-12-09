@@ -1,3 +1,4 @@
+import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:arun_portfolio/data/portfolio_data.dart';
 import 'package:arun_portfolio/theme/app_theme.dart';
@@ -97,6 +98,8 @@ class GlassCard extends StatefulWidget {
   final VoidCallback? onTap;
   final bool hoverHighlight;
   final Color? hoverBorderColor;
+  final bool frosted;
+  final bool showBorder;
 
   const GlassCard({
     super.key,
@@ -106,6 +109,8 @@ class GlassCard extends StatefulWidget {
     this.onTap,
     this.hoverHighlight = false,
     this.hoverBorderColor,
+    this.frosted = false,
+    this.showBorder = true,
   });
 
   @override
@@ -133,33 +138,45 @@ class _GlassCardState extends State<GlassCard> {
   Widget build(BuildContext context) {
     final enableHover = widget.hoverHighlight || widget.onTap != null;
     final active = _hovered && enableHover;
+    final frostedRest = LinearGradient(
+      begin: Alignment.topLeft,
+      end: Alignment.bottomRight,
+      colors: [
+        Colors.white.withValues(alpha: 0.11),
+        Colors.white.withValues(alpha: 0.03),
+      ],
+    );
     final box = AnimatedContainer(
       duration: const Duration(milliseconds: 180),
       curve: Curves.easeOut,
       padding: widget.padding,
       decoration: BoxDecoration(
-        color: active ? null : AppColors.cardBg,
+        color: active || widget.frosted ? null : AppColors.cardBg,
         gradient: active
             ? RadialGradient(
                 center: _spot,
                 radius: 1.4,
                 colors: [
-                  AppColors.accent.withValues(alpha: 0.15),
-                  AppColors.accentWarm.withValues(alpha: 0.06),
-                  AppColors.cardBg,
+                  AppColors.accent.withValues(alpha: widget.frosted ? 0.18 : 0.15),
+                  AppColors.accentWarm.withValues(alpha: widget.frosted ? 0.08 : 0.06),
+                  widget.frosted
+                      ? Colors.white.withValues(alpha: 0.04)
+                      : AppColors.cardBg,
                 ],
                 stops: const [0.0, 0.5, 1.0],
               )
-            : null,
+            : (widget.frosted ? frostedRest : null),
         borderRadius: BorderRadius.circular(widget.radius),
-        border: Border.all(
-          color: active
-              ? (widget.hoverBorderColor ??
-                  Colors.white.withValues(alpha: 0.24))
-              : AppColors.line,
-          width: active && widget.hoverBorderColor != null ? 1.3 : 1.0,
-        ),
-        boxShadow: active
+        border: widget.showBorder
+            ? Border.all(
+                color: active
+                    ? (widget.hoverBorderColor ??
+                        Colors.white.withValues(alpha: 0.24))
+                    : AppColors.line,
+                width: active && widget.hoverBorderColor != null ? 1.3 : 1.0,
+              )
+            : null,
+        boxShadow: active && !widget.frosted
             ? [
                 BoxShadow(
                   color: Colors.black.withValues(alpha: 0.34),
@@ -172,7 +189,31 @@ class _GlassCardState extends State<GlassCard> {
       child: widget.child,
     );
 
-    if (!enableHover) return box;
+    final surface = widget.frosted
+        ? AnimatedContainer(
+            duration: const Duration(milliseconds: 180),
+            curve: Curves.easeOut,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(widget.radius),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withValues(alpha: active ? 0.38 : 0.24),
+                  blurRadius: active ? 36 : 28,
+                  offset: const Offset(0, 14),
+                ),
+              ],
+            ),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(widget.radius),
+              child: BackdropFilter(
+                filter: ImageFilter.blur(sigmaX: 18, sigmaY: 18),
+                child: box,
+              ),
+            ),
+          )
+        : box;
+
+    if (!enableHover) return surface;
 
     return MouseRegion(
       cursor: widget.onTap != null
@@ -188,9 +229,9 @@ class _GlassCardState extends State<GlassCard> {
           ? InkWell(
               onTap: widget.onTap,
               borderRadius: BorderRadius.circular(widget.radius),
-              child: box,
+              child: surface,
             )
-          : box,
+          : surface,
     );
   }
 }

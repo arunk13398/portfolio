@@ -181,9 +181,6 @@ class _ShowcaseRowState extends State<ShowcaseRow> {
                 height: 46,
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(13),
-                  border: Border.all(
-                    color: Colors.white.withValues(alpha: 0.18),
-                  ),
                   color: Colors.white,
                   boxShadow: [
                     BoxShadow(
@@ -292,6 +289,8 @@ class _ShowcaseRowState extends State<ShowcaseRow> {
       padding: EdgeInsets.all(wide ? 36 : 22),
       radius: 24,
       hoverHighlight: true,
+      frosted: true,
+      showBorder: false,
       child: wide
           ? Row(
               crossAxisAlignment: CrossAxisAlignment.center,
@@ -495,10 +494,6 @@ class StoreScreenshotCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColors.phoneSurface,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(
-          color: Colors.white.withValues(alpha: 0.14),
-          width: 1,
-        ),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.48),
@@ -513,13 +508,10 @@ class StoreScreenshotCard extends StatelessWidget {
         ],
       ),
       clipBehavior: Clip.antiAlias,
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(19),
-        child: Image.asset(
-          assetPath,
-          fit: BoxFit.cover,
-          alignment: Alignment.topCenter,
-        ),
+      child: Image.asset(
+        assetPath,
+        fit: BoxFit.cover,
+        alignment: Alignment.topCenter,
       ),
     );
   }
