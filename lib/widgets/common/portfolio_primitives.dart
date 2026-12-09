@@ -396,21 +396,54 @@ class BulletPoint extends StatelessWidget {
   }
 }
 
-/// Pill badge displaying the Flutter SDK version used to build the portfolio.
+/// Label displaying the Flutter SDK version used to build the portfolio.
 class BuiltWithFlutterBadge extends StatelessWidget {
   final bool showLogo;
   final bool showPrefix;
   final bool compact;
+  final bool showBorder;
 
   const BuiltWithFlutterBadge({
     super.key,
     this.showLogo = true,
     this.showPrefix = true,
     this.compact = false,
+    this.showBorder = false,
   });
 
   @override
   Widget build(BuildContext context) {
+    final content = Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        if (showLogo) ...[
+          FlutterLogo(size: compact ? 13 : 15),
+          SizedBox(width: compact ? 6 : 8),
+        ],
+        Text.rich(
+          TextSpan(
+            children: [
+              if (showPrefix)
+                const TextSpan(
+                  text: 'Built with ',
+                  style: TextStyle(color: AppColors.muted),
+                ),
+              const TextSpan(
+                text: 'Flutter ${PortfolioData.builtWithFlutterVersion}',
+                style: TextStyle(
+                  color: Colors.white,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ],
+          ),
+          style: TextStyle(fontSize: compact ? 11 : 12.5, height: 1.2),
+        ),
+      ],
+    );
+
+    if (!showBorder) return content;
+
     return Container(
       padding: EdgeInsets.symmetric(
         horizontal: compact ? 10 : 14,
@@ -421,34 +454,7 @@ class BuiltWithFlutterBadge extends StatelessWidget {
         borderRadius: BorderRadius.circular(999),
         border: Border.all(color: AppColors.line),
       ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          if (showLogo) ...[
-            FlutterLogo(size: compact ? 13 : 15),
-            SizedBox(width: compact ? 6 : 8),
-          ],
-          Text.rich(
-            TextSpan(
-              children: [
-                if (showPrefix)
-                  const TextSpan(
-                    text: 'Built with ',
-                    style: TextStyle(color: AppColors.muted),
-                  ),
-                const TextSpan(
-                  text: 'Flutter ${PortfolioData.builtWithFlutterVersion}',
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-              ],
-            ),
-            style: TextStyle(fontSize: compact ? 11.5 : 12.5),
-          ),
-        ],
-      ),
+      child: content,
     );
   }
 }

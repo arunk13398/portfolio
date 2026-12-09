@@ -36,54 +36,65 @@ class StickyNavBar extends StatelessWidget {
             ),
             child: Stack(
               children: [
-                Column(
-                  children: [
-                    Container(
-                      height: 34,
-                      width: double.infinity,
-                      alignment: Alignment.center,
-                      decoration: const BoxDecoration(
-                        border: Border(bottom: BorderSide(color: AppColors.line)),
+                Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AppLayout.horizontalPadding,
+                  ),
+                  child: Center(
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(
+                        maxWidth: AppLayout.maxContentWidth,
                       ),
-                      child: const BuiltWithFlutterBadge(compact: true),
-                    ),
-                    Expanded(
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: AppLayout.horizontalPadding,
-                        ),
-                        child: Center(
-                          child: ConstrainedBox(
-                            constraints: const BoxConstraints(
-                              maxWidth: AppLayout.maxContentWidth,
-                            ),
-                            child: Row(
-                              children: [
-                                InkWell(
-                                  onTap: () => onNavigate(SectionIds.top),
-                                  borderRadius: BorderRadius.circular(8),
-                                  child: const Padding(
-                                    padding: EdgeInsets.symmetric(
-                                      horizontal: 4,
-                                      vertical: 6,
-                                    ),
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: Align(
+                              alignment: Alignment.centerLeft,
+                              child: InkWell(
+                                onTap: () => onNavigate(SectionIds.top),
+                                borderRadius: BorderRadius.circular(8),
+                                child: const Padding(
+                                  padding: EdgeInsets.symmetric(
+                                    horizontal: 4,
+                                    vertical: 4,
+                                  ),
+                                  child: FittedBox(
+                                    fit: BoxFit.scaleDown,
+                                    alignment: Alignment.centerLeft,
                                     child: Row(
+                                      mainAxisSize: MainAxisSize.min,
                                       children: [
                                         FlutterLogo(size: 26),
                                         SizedBox(width: 10),
-                                        Text(
-                                          PortfolioData.brandName,
-                                          style: TextStyle(
-                                            fontWeight: FontWeight.w800,
-                                            letterSpacing: 0.5,
-                                            fontSize: 16,
-                                          ),
+                                        Column(
+                                          mainAxisSize: MainAxisSize.min,
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          children: [
+                                            Text(
+                                              PortfolioData.brandName,
+                                              style: TextStyle(
+                                                fontWeight: FontWeight.w800,
+                                                letterSpacing: 0.5,
+                                                fontSize: 16,
+                                                height: 1.1,
+                                              ),
+                                            ),
+                                            SizedBox(height: 2),
+                                            BuiltWithFlutterBadge(
+                                              compact: true,
+                                              showLogo: false,
+                                            ),
+                                          ],
                                         ),
                                       ],
                                     ),
                                   ),
                                 ),
-                                const Spacer(),
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: 12),
                           if (wide)
                             ValueListenableBuilder<String>(
                               valueListenable: activeSection,
@@ -150,9 +161,6 @@ class StickyNavBar extends StatelessWidget {
                       ),
                     ),
                   ),
-                ),
-                    ),
-                  ],
                 ),
                 Positioned(
                   left: 0,
