@@ -1,0 +1,390 @@
+import 'package:flutter/material.dart';
+import 'package:arun_portfolio/theme/app_theme.dart';
+
+/// Constrains section width and applies consistent vertical/horizontal spacing.
+class SectionWrapper extends StatelessWidget {
+  final Widget child;
+  final EdgeInsetsGeometry? padding;
+
+  const SectionWrapper({
+    super.key,
+    required this.child,
+    this.padding,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      padding: padding ??
+          const EdgeInsets.symmetric(
+            vertical: AppLayout.sectionVerticalPadding,
+            horizontal: AppLayout.horizontalPadding,
+          ),
+      child: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(
+            maxWidth: AppLayout.maxContentWidth,
+          ),
+          child: child,
+        ),
+      ),
+    );
+  }
+}
+
+/// Section header with eyebrow tag and two-tone title.
+class SectionHeading extends StatelessWidget {
+  final String tag;
+  final String before;
+  final String highlight;
+
+  const SectionHeading(
+    this.tag,
+    this.before,
+    this.highlight, {
+    super.key,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final wide = AppLayout.isWide(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            Container(
+              width: 8,
+              height: 8,
+              decoration: const BoxDecoration(
+                color: AppColors.accent,
+                shape: BoxShape.circle,
+              ),
+            ),
+            const SizedBox(width: 8),
+            Text(
+              tag.toUpperCase(),
+              style: AppTypography.sectionTag,
+            ),
+          ],
+        ),
+        const SizedBox(height: 10),
+        Text.rich(
+          TextSpan(
+            children: [
+              TextSpan(text: '$before '),
+              TextSpan(
+                text: highlight,
+                style: const TextStyle(color: AppColors.accentWarm),
+              ),
+            ],
+          ),
+          style: AppTypography.sectionTitle(wide),
+        ),
+      ],
+    );
+  }
+}
+
+/// Translucent card container with optional hover highlight and tap handler.
+class GlassCard extends StatefulWidget {
+  final Widget child;
+  final EdgeInsetsGeometry padding;
+  final double radius;
+  final VoidCallback? onTap;
+  final bool hoverHighlight;
+
+  const GlassCard({
+    super.key,
+    required this.child,
+    this.padding = const EdgeInsets.all(26),
+    this.radius = 20,
+    this.onTap,
+    this.hoverHighlight = false,
+  });
+
+  @override
+  State<GlassCard> createState() => _GlassCardState();
+}
+
+class _GlassCardState extends State<GlassCard> {
+  bool _hovered = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final enableHover = widget.hoverHighlight || widget.onTap != null;
+    final box = AnimatedContainer(
+      duration: const Duration(milliseconds: 180),
+      curve: Curves.easeOut,
+      padding: widget.padding,
+      decoration: BoxDecoration(
+        color: _hovered && enableHover
+            ? AppColors.cardBgHover
+            : AppColors.cardBg,
+        borderRadius: BorderRadius.circular(widget.radius),
+        border: Border.all(
+          color: _hovered && enableHover
+              ? AppColors.borderHover
+              : AppColors.line,
+        ),
+      ),
+      child: widget.child,
+    );
+
+    if (!enableHover) return box;
+
+    return MouseRegion(
+      cursor: widget.onTap != null
+          ? SystemMouseCursors.click
+          : SystemMouseCursors.basic,
+      onEnter: (_) => setState(() => _hovered = true),
+      onExit: (_) => setState(() => _hovered = false),
+      child: widget.onTap != null
+          ? InkWell(
+              onTap: widget.onTap,
+              borderRadius: BorderRadius.circular(widget.radius),
+              child: box,
+            )
+          : box,
+    );
+  }
+}
+
+/// Soft accent square container for section icons.
+class IconTile extends StatelessWidget {
+  final IconData icon;
+  final double size;
+
+  const IconTile(this.icon, {super.key, this.size = 48});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: size,
+      height: size,
+      decoration: BoxDecoration(
+        color: AppColors.accentSoft,
+        borderRadius: BorderRadius.circular(size * 0.29),
+      ),
+      child: Icon(icon, color: AppColors.accent, size: size * 0.5),
+    );
+  }
+}
+
+/// Primary gradient CTA button or outline variant with hover feedback.
+class GradButton extends StatefulWidget {
+  final String label;
+  final VoidCallback? onTap;
+  final bool outline;
+  final IconData? leadingIcon;
+
+  const GradButton(
+    this.label,
+    this.onTap, {
+    super.key,
+    this.outline = false,
+    this.leadingIcon,
+  });
+
+  @override
+  State<GradButton> createState() => _GradButtonState();
+}
+
+class _GradButtonState extends State<GradButton> {
+  bool _hovered = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final enabled = widget.onTap != null;
+    return MouseRegion(
+      cursor: enabled ? SystemMouseCursors.click : SystemMouseCursors.basic,
+      onEnter: (_) => setState(() => _hovered = true),
+      onExit: (_) => setState(() => _hovered = false),
+      child: AnimatedScale(
+        scale: _hovered && enabled ? 1.02 : 1.0,
+        duration: const Duration(milliseconds: 140),
+        child: InkWell(
+          onTap: widget.onTap,
+          borderRadius: BorderRadius.circular(12),
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 150),
+            padding: const EdgeInsets.symmetric(horizontal: 26, vertical: 14),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(12),
+              color: widget.outline && _hovered
+                  ? AppColors.accentSoft
+                  : null,
+              gradient: widget.outline ? null : AppColors.buttonGradient,
+              border: widget.outline
+                  ? Border.all(color: AppColors.accent)
+                  : null,
+              boxShadow: widget.outline || !enabled
+                  ? null
+                  : [
+                      BoxShadow(
+                        color: AppColors.buttonShadow,
+                        blurRadius: _hovered ? 30 : 24,
+                        offset: const Offset(0, 8),
+                      ),
+                    ],
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                if (widget.leadingIcon != null) ...[
+                  Icon(widget.leadingIcon, size: 18, color: Colors.white),
+                  const SizedBox(width: 8),
+                ],
+                Flexible(
+                  child: Text(
+                    widget.label,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      fontWeight: FontWeight.w600,
+                      fontSize: 16,
+                      color: Colors.white,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Responsive multi-column grid with equal-width columns and equal-height rows.
+class ResponsiveGrid extends StatelessWidget {
+  final List<Widget> children;
+  final double minWidth;
+  final double spacing;
+  final int maxColumns;
+
+  const ResponsiveGrid({
+    super.key,
+    required this.children,
+    this.minWidth = 240,
+    this.spacing = 18,
+    this.maxColumns = 4,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    if (children.isEmpty) return const SizedBox.shrink();
+
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final rawCols = ((constraints.maxWidth + spacing) / (minWidth + spacing))
+            .floor()
+            .clamp(1, maxColumns.clamp(1, children.length));
+
+        // Avoid unbalanced orphan rows for 3-item and 4-item grids.
+        var cols = rawCols;
+        if (children.length == 4 && cols == 3) {
+          cols = 2;
+        } else if (children.length == 3 && cols == 2) {
+          cols = 1;
+        }
+
+        if (cols == 1) {
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              for (var i = 0; i < children.length; i++) ...[
+                children[i],
+                if (i < children.length - 1) SizedBox(height: spacing),
+              ],
+            ],
+          );
+        }
+
+        final rows = <List<Widget>>[];
+        for (var i = 0; i < children.length; i += cols) {
+          final end = (i + cols).clamp(0, children.length);
+          rows.add(children.sublist(i, end));
+        }
+
+        return Column(
+          children: [
+            for (var r = 0; r < rows.length; r++) ...[
+              IntrinsicHeight(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    for (var c = 0; c < cols; c++) ...[
+                      Expanded(
+                        child: c < rows[r].length
+                            ? rows[r][c]
+                            : const SizedBox.shrink(),
+                      ),
+                      if (c < cols - 1) SizedBox(width: spacing),
+                    ],
+                  ],
+                ),
+              ),
+              if (r < rows.length - 1) SizedBox(height: spacing),
+            ],
+          ],
+        );
+      },
+    );
+  }
+}
+
+/// Pill tag for technologies, dates, and languages.
+class SkillChip extends StatelessWidget {
+  final String label;
+  final bool highlighted;
+
+  const SkillChip(this.label, {super.key, this.highlighted = false});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(99),
+        color: highlighted ? AppColors.accentSoft : null,
+        border: Border.all(
+          color: highlighted ? AppColors.accent : AppColors.line,
+        ),
+      ),
+      child: Text(
+        label,
+        style: TextStyle(
+          fontSize: 12.5,
+          color: highlighted ? Colors.white : AppColors.muted,
+        ),
+      ),
+    );
+  }
+}
+
+/// Bullet item with consistent vertical spacing.
+class BulletPoint extends StatelessWidget {
+  final String text;
+
+  const BulletPoint(this.text, {super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 4),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Text('•  ', style: TextStyle(color: AppColors.muted)),
+          Expanded(
+            child: Text(
+              text,
+              style: const TextStyle(color: AppColors.muted, height: 1.5),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

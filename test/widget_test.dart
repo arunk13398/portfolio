@@ -1,0 +1,200 @@
+import 'dart:ui' show PointerDeviceKind;
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:arun_portfolio/main.dart';
+import 'package:arun_portfolio/widgets/common/mouse_pointer_overlay.dart';
+import 'package:arun_portfolio/widgets/common/portfolio_primitives.dart';
+import 'package:arun_portfolio/widgets/common/scroll_reveal.dart';
+import 'package:arun_portfolio/widgets/sections/contact_section.dart';
+import 'package:arun_portfolio/widgets/sections/hero_section.dart';
+import 'package:arun_portfolio/widgets/sections/showcase_section.dart';
+
+void main() {
+  testWidgets('Portfolio SPA renders desktop layout and navigation',
+      (WidgetTester tester) async {
+    tester.view.physicalSize = const Size(1280, 900);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(const PortfolioApp());
+    await tester.pump(const Duration(milliseconds: 100));
+
+    expect(find.text('ARUN K'), findsOneWidget);
+    expect(find.byType(FlutterLogo), findsOneWidget);
+    expect(find.text('Hire Me'), findsOneWidget);
+    expect(find.text('ABOUT'), findsOneWidget);
+    expect(find.text('CONTACT'), findsWidgets);
+    expect(find.text('Flutter Experience'), findsOneWidget);
+    expect(find.text('MVVM'), findsOneWidget);
+    expect(find.text('SQLite'), findsOneWidget);
+    expect(find.text('Hive'), findsOneWidget);
+    expect(find.text('Crashlytics'), findsOneWidget);
+    expect(find.text('QR Scanner'), findsOneWidget);
+    expect(find.text('Objective-C'), findsOneWidget);
+    expect(find.text('App Store ↗'), findsNWidgets(2));
+    expect(find.text('Google Play ↗'), findsNWidgets(3));
+    expect(find.text('Website ↗'), findsNothing);
+    expect(find.text('AmmaBhoj'), findsNWidgets(2));
+    expect(find.text('Location Services'), findsNWidgets(2));
+    expect(find.byType(StoreScreenshotCard), findsNWidgets(8));
+    expect(find.byType(HeroSection), findsOneWidget);
+    expect(find.byType(HeroFlutterBackdrop), findsOneWidget);
+    expect(find.text('PRODUCT & UI\nDESIGNER'), findsOneWidget);
+    expect(find.byType(ResumeDownloadButton), findsOneWidget);
+    expect(find.text('PDF'), findsOneWidget);
+    expect(find.text('Contact via Gmail ↗'), findsOneWidget);
+    expect(find.text('Open Mail App ↗'), findsOneWidget);
+  });
+
+  testWidgets('Portfolio SPA adapts to narrow mobile layout',
+      (WidgetTester tester) async {
+    tester.view.physicalSize = const Size(430, 900);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(const PortfolioApp());
+    await tester.pump(const Duration(milliseconds: 100));
+
+    expect(find.byIcon(Icons.menu), findsOneWidget);
+    expect(find.text('ABOUT'), findsNothing);
+  });
+
+  testWidgets('Education grids align full-width with equal row heights',
+      (WidgetTester tester) async {
+    tester.view.physicalSize = const Size(1280, 900);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(const PortfolioApp());
+    await tester.pump(const Duration(milliseconds: 100));
+
+    final btechCard = tester.getRect(
+      find.ancestor(
+        of: find.text('B.Tech in Computer Science and Engineering'),
+        matching: find.byType(GlassCard),
+      ).first,
+    );
+    final diplomaCard = tester.getRect(
+      find.ancestor(
+        of: find.text('Diploma in Computer Engineering'),
+        matching: find.byType(GlassCard),
+      ).first,
+    );
+    expect(btechCard.height, equals(diplomaCard.height));
+    expect(btechCard.width, closeTo(diplomaCard.width, 0.5));
+    expect(btechCard.width, greaterThan(500));
+
+    final certCard = tester.getRect(
+      find.ancestor(
+        of: find.text('Application Development using Android'),
+        matching: find.byType(GlassCard),
+      ).first,
+    );
+    final langCard = tester.getRect(
+      find.ancestor(
+        of: find.text('Languages'),
+        matching: find.byType(GlassCard),
+      ).first,
+    );
+    expect(certCard.height, equals(langCard.height));
+    expect(certCard.width, closeTo(langCard.width, 0.5));
+    expect(certCard.width, greaterThan(340));
+  });
+
+  testWidgets('Tapping character cycles speech bubble text',
+      (WidgetTester tester) async {
+    tester.view.physicalSize = const Size(1280, 900);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(const PortfolioApp());
+    await tester.pump(const Duration(milliseconds: 100));
+
+    expect(find.text('Hi, I’m Arun! 👋'), findsOneWidget);
+    await tester.tap(find.byType(TiltCharacter));
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(find.text('Flutter dev from Kerala 🇮🇳'), findsOneWidget);
+
+    // Advance past the speech auto-hide timer to avoid pending timer assertions.
+    await tester.pump(const Duration(seconds: 2));
+  });
+
+  testWidgets('MousePointerOverlay tracks mouse hover and click ripples',
+      (WidgetTester tester) async {
+    tester.view.physicalSize = const Size(1280, 900);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(const PortfolioApp());
+    await tester.pump(const Duration(milliseconds: 50));
+
+    expect(find.byType(MousePointerOverlay), findsOneWidget);
+
+    final gesture = await tester.createGesture(kind: PointerDeviceKind.mouse);
+    await gesture.addPointer(location: const Offset(200, 200));
+    addTearDown(gesture.removePointer);
+
+    await gesture.moveTo(const Offset(420, 320));
+    await tester.pump(const Duration(milliseconds: 100));
+
+    await gesture.down(const Offset(420, 320));
+    await tester.pump(const Duration(milliseconds: 50));
+    await gesture.up();
+    await tester.pump(const Duration(milliseconds: 600));
+  });
+
+  testWidgets('Hero entrance and ScrollReveal animate sections into view',
+      (WidgetTester tester) async {
+    tester.view.physicalSize = const Size(1280, 900);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(const PortfolioApp());
+    // Finish HeroSection staggered entrance (2400ms) and trigger initial visibility check.
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 2500));
+
+    final contactRevealFinder = find.ancestor(
+      of: find.byType(ContactSection),
+      matching: find.byType(ScrollReveal),
+    );
+    expect(contactRevealFinder, findsOneWidget);
+
+    // Off-screen ContactSection starts hidden until scrolled into view.
+    final beforeOpacity = tester.widget<Opacity>(
+      find.descendant(of: contactRevealFinder, matching: find.byType(Opacity)).first,
+    );
+    expect(beforeOpacity.opacity, equals(0.0));
+
+    final scrollView = tester.widget<SingleChildScrollView>(
+      find.byWidgetPredicate(
+        (w) =>
+            w is SingleChildScrollView &&
+            w.scrollDirection == Axis.vertical &&
+            w.controller != null,
+      ),
+    );
+    scrollView.controller!.jumpTo(scrollView.controller!.position.maxScrollExtent);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+
+    final midOpacity = tester.widget<Opacity>(
+      find.descendant(of: contactRevealFinder, matching: find.byType(Opacity)).first,
+    );
+    expect(midOpacity.opacity, greaterThan(0.0));
+    expect(midOpacity.opacity, lessThan(1.0));
+
+    await tester.pump(const Duration(milliseconds: 800));
+
+    final afterOpacity = tester.widget<Opacity>(
+      find.descendant(of: contactRevealFinder, matching: find.byType(Opacity)).first,
+    );
+    expect(afterOpacity.opacity, equals(1.0));
+  });
+}
