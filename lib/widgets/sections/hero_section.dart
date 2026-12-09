@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:arun_portfolio/data/portfolio_data.dart';
 import 'package:arun_portfolio/theme/app_theme.dart';
 import 'package:arun_portfolio/utils/url_helper.dart';
+import 'package:arun_portfolio/widgets/common/moving_highlight.dart';
 import 'package:arun_portfolio/widgets/common/portfolio_primitives.dart';
 
 /// Above-the-fold hero section with staggered entrance animations, headline
@@ -62,7 +63,7 @@ class _HeroSectionState extends State<HeroSection>
   @override
   Widget build(BuildContext context) {
     final wide = AppLayout.isWide(context);
-    final headlineSize = wide ? 60.0 : 38.0;
+    final headlineStyle = AppTypography.heroHeadline(wide);
 
     final copy = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -81,18 +82,16 @@ class _HeroSectionState extends State<HeroSection>
           start: 0.22,
           end: 0.64,
           offset: const Offset(0, 30),
-          child: Text.rich(
-            TextSpan(
-              children: [
-                const TextSpan(text: PortfolioData.heroLine1),
-                TextSpan(
-                  text: PortfolioData.heroLine2,
-                  style: AppTypography.gradientDisplay(headlineSize),
-                ),
-                const TextSpan(text: PortfolioData.heroLine3),
-              ],
-            ),
-            style: AppTypography.heroHeadline(wide),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(PortfolioData.heroLine1.trimRight(), style: headlineStyle),
+              MovingGradientText(
+                PortfolioData.heroLine2.trimRight(),
+                style: headlineStyle,
+              ),
+              Text(PortfolioData.heroLine3, style: headlineStyle),
+            ],
           ),
         ),
         const SizedBox(height: 18),
@@ -440,7 +439,9 @@ class _ResumeDownloadButtonState extends State<ResumeDownloadButton> {
               ),
             ],
           ),
-          child: Row(
+          child: MovingHighlight(
+            borderRadius: 12,
+            child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
               Flexible(
@@ -555,6 +556,7 @@ class _ResumeDownloadButtonState extends State<ResumeDownloadButton> {
                 ),
               ),
             ],
+            ),
           ),
         ),
       ),

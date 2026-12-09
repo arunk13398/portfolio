@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:arun_portfolio/theme/app_theme.dart';
+import 'package:arun_portfolio/widgets/common/moving_highlight.dart';
 
 /// Constrains section width and applies consistent vertical/horizontal spacing.
 class SectionWrapper extends StatelessWidget {
@@ -204,50 +205,55 @@ class _GradButtonState extends State<GradButton> {
       child: AnimatedScale(
         scale: _hovered && enabled ? 1.02 : 1.0,
         duration: const Duration(milliseconds: 140),
-        child: InkWell(
-          onTap: widget.onTap,
-          borderRadius: BorderRadius.circular(12),
-          child: AnimatedContainer(
-            duration: const Duration(milliseconds: 150),
-            padding: const EdgeInsets.symmetric(horizontal: 26, vertical: 14),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(12),
-              color: widget.outline && _hovered
-                  ? AppColors.accentSoft
-                  : null,
-              gradient: widget.outline ? null : AppColors.buttonGradient,
-              border: widget.outline
-                  ? Border.all(color: AppColors.accent)
-                  : null,
-              boxShadow: widget.outline || !enabled
-                  ? null
-                  : [
-                      BoxShadow(
-                        color: AppColors.buttonShadow,
-                        blurRadius: _hovered ? 30 : 24,
-                        offset: const Offset(0, 8),
-                      ),
-                    ],
-            ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                if (widget.leadingIcon != null) ...[
-                  Icon(widget.leadingIcon, size: 18, color: Colors.white),
-                  const SizedBox(width: 8),
-                ],
-                Flexible(
-                  child: Text(
-                    widget.label,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      fontWeight: FontWeight.w600,
-                      fontSize: 16,
-                      color: Colors.white,
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 150),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(12),
+            color: widget.outline && _hovered ? AppColors.accentSoft : null,
+            gradient: widget.outline ? null : AppColors.buttonGradient,
+            border: widget.outline ? Border.all(color: AppColors.accent) : null,
+            boxShadow: widget.outline || !enabled
+                ? null
+                : [
+                    BoxShadow(
+                      color: AppColors.buttonShadow,
+                      blurRadius: _hovered ? 30 : 24,
+                      offset: const Offset(0, 8),
                     ),
-                  ),
+                  ],
+          ),
+          child: MovingHighlight(
+            borderRadius: 12,
+            intensity: widget.outline ? 0.5 : 1.0,
+            child: InkWell(
+              onTap: widget.onTap,
+              borderRadius: BorderRadius.circular(12),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 26,
+                  vertical: 14,
                 ),
-              ],
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    if (widget.leadingIcon != null) ...[
+                      Icon(widget.leadingIcon, size: 18, color: Colors.white),
+                      const SizedBox(width: 8),
+                    ],
+                    Flexible(
+                      child: Text(
+                        widget.label,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          fontWeight: FontWeight.w600,
+                          fontSize: 16,
+                          color: Colors.white,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
             ),
           ),
         ),

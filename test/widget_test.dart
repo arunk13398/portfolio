@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:arun_portfolio/main.dart';
 import 'package:arun_portfolio/widgets/common/mouse_pointer_overlay.dart';
+import 'package:arun_portfolio/widgets/common/moving_highlight.dart';
 import 'package:arun_portfolio/widgets/common/portfolio_primitives.dart';
 import 'package:arun_portfolio/widgets/common/scroll_reveal.dart';
 import 'package:arun_portfolio/widgets/sections/contact_section.dart';
@@ -49,6 +50,8 @@ void main() {
     expect(find.byType(StoreScreenshotCard), findsNWidgets(8));
     expect(find.byType(HeroSection), findsOneWidget);
     expect(find.byType(HeroFlutterBackdrop), findsOneWidget);
+    expect(find.byType(MovingHighlight), findsWidgets);
+    expect(find.byType(MovingGradientText), findsOneWidget);
     expect(find.text('PRODUCT & UI\nDESIGNER'), findsOneWidget);
     expect(find.byType(ResumeDownloadButton), findsOneWidget);
     expect(find.text('PDF'), findsOneWidget);

@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:arun_portfolio/data/portfolio_data.dart';
 import 'package:arun_portfolio/theme/app_theme.dart';
+import 'package:arun_portfolio/widgets/common/moving_highlight.dart';
 
 /// Sticky frosted-glass navigation bar with active section indicator
 /// and scroll progress hairline.
@@ -233,19 +234,8 @@ class _HireMeButton extends StatefulWidget {
   State<_HireMeButton> createState() => _HireMeButtonState();
 }
 
-class _HireMeButtonState extends State<_HireMeButton>
-    with SingleTickerProviderStateMixin {
+class _HireMeButtonState extends State<_HireMeButton> {
   bool _hovered = false;
-  late final AnimationController _sheen = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 2800),
-  )..repeat();
-
-  @override
-  void dispose() {
-    _sheen.dispose();
-    super.dispose();
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -256,76 +246,40 @@ class _HireMeButtonState extends State<_HireMeButton>
       child: AnimatedScale(
         scale: _hovered ? 1.03 : 1.0,
         duration: const Duration(milliseconds: 140),
-        child: InkWell(
-          onTap: widget.onTap,
-          borderRadius: BorderRadius.circular(99),
-          child: AnimatedBuilder(
-            animation: _sheen,
-            builder: (context, child) {
-              final sweep = const Interval(
-                0.0,
-                0.58,
-                curve: Curves.easeInOutCubic,
-              ).transform(_sheen.value);
-              final sheenX = -1.9 + sweep * 3.8;
-              final glowStrength =
-                  _hovered ? 0.58 : (0.28 + 0.14 * (1.0 - (sweep - 0.5).abs() * 2));
-
-              return Container(
+        child: Container(
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(99),
+            boxShadow: [
+              BoxShadow(
+                color: AppColors.accent.withValues(alpha: _hovered ? 0.55 : 0.3),
+                blurRadius: _hovered ? 22 : 14,
+                offset: const Offset(0, 4),
+              ),
+            ],
+          ),
+          child: MovingHighlight(
+            borderRadius: 99,
+            child: InkWell(
+              onTap: widget.onTap,
+              borderRadius: BorderRadius.circular(99),
+              child: Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 22,
+                  vertical: 10,
+                ),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(99),
                   gradient: AppColors.pillGradient,
                   border: Border.all(
                     color: Colors.white.withValues(alpha: _hovered ? 0.35 : 0.16),
                   ),
-                  boxShadow: [
-                    BoxShadow(
-                      color: AppColors.accent.withValues(
-                        alpha: glowStrength.clamp(0.22, 0.65),
-                      ),
-                      blurRadius: _hovered ? 22 : 14,
-                      offset: const Offset(0, 4),
-                    ),
-                  ],
                 ),
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(99),
-                  child: Stack(
-                    alignment: Alignment.center,
-                    children: [
-                      Positioned.fill(
-                        child: IgnorePointer(
-                          child: DecoratedBox(
-                            decoration: BoxDecoration(
-                              gradient: LinearGradient(
-                                begin: Alignment(sheenX - 0.55, -0.7),
-                                end: Alignment(sheenX + 0.55, 0.7),
-                                colors: [
-                                  Colors.white.withValues(alpha: 0.0),
-                                  AppColors.accentWarm.withValues(alpha: 0.22),
-                                  Colors.white.withValues(alpha: 0.48),
-                                  AppColors.accentWarm.withValues(alpha: 0.18),
-                                  Colors.white.withValues(alpha: 0.0),
-                                ],
-                                stops: const [0.0, 0.34, 0.5, 0.66, 1.0],
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                      child!,
-                    ],
+                child: const Text(
+                  'Hire Me',
+                  style: TextStyle(
+                    fontWeight: FontWeight.w600,
+                    color: Colors.white,
                   ),
-                ),
-              );
-            },
-            child: const Padding(
-              padding: EdgeInsets.symmetric(horizontal: 22, vertical: 10),
-              child: Text(
-                'Hire Me',
-                style: TextStyle(
-                  fontWeight: FontWeight.w600,
-                  color: Colors.white,
                 ),
               ),
             ),
