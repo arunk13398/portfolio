@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:arun_portfolio/data/portfolio_data.dart';
 import 'package:arun_portfolio/theme/app_theme.dart';
 import 'package:arun_portfolio/widgets/common/mouse_pointer_overlay.dart';
+import 'package:arun_portfolio/widgets/common/moving_highlight.dart';
 import 'package:arun_portfolio/widgets/common/portfolio_primitives.dart';
 import 'package:arun_portfolio/widgets/common/scroll_reveal.dart';
 import 'package:arun_portfolio/widgets/nav/sticky_nav_bar.dart';
@@ -190,31 +191,15 @@ class _PortfolioPageState extends State<PortfolioPage> {
             ),
           ),
           Positioned(
-            right: 20,
-            bottom: 20,
+            right: 22,
+            bottom: 22,
             child: ValueListenableBuilder<double>(
               valueListenable: _scrollProgress,
-              builder: (context, progress, _) {
-                final visible = progress > 0.12;
-                return IgnorePointer(
-                  ignoring: !visible,
-                  child: AnimatedOpacity(
-                    opacity: visible ? 1.0 : 0.0,
-                    duration: const Duration(milliseconds: 200),
-                    child: FloatingActionButton.small(
-                      tooltip: 'Back to top',
-                      backgroundColor: AppColors.bgElevated,
-                      foregroundColor: AppColors.accent,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
-                        side: const BorderSide(color: AppColors.line),
-                      ),
-                      onPressed: () => _scrollToSection(SectionIds.top),
-                      child: const Icon(Icons.arrow_upward_rounded),
-                    ),
-                  ),
-                );
-              },
+              builder: (context, progress, _) => _ScrollToTopButton(
+                progress: progress,
+                visible: progress > 0.12,
+                onPressed: () => _scrollToSection(SectionIds.top),
+              ),
             ),
           ),
         ],
@@ -222,4 +207,191 @@ class _PortfolioPageState extends State<PortfolioPage> {
       ),
     );
   }
+}
+
+class _ScrollToTopButton extends StatefulWidget {
+  final double progress;
+  final bool visible;
+  final VoidCallback onPressed;
+
+  const _ScrollToTopButton({
+    required this.progress,
+    required this.visible,
+    required this.onPressed,
+  });
+
+  @override
+  State<_ScrollToTopButton> createState() => _ScrollToTopButtonState();
+}
+
+class _ScrollToTopButtonState extends State<_ScrollToTopButton> {
+  bool _hovered = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return IgnorePointer(
+      ignoring: !widget.visible,
+      child: AnimatedOpacity(
+        opacity: widget.visible ? 1.0 : 0.0,
+        duration: const Duration(milliseconds: 220),
+        child: AnimatedScale(
+          scale: widget.visible ? 1.0 : 0.82,
+          duration: const Duration(milliseconds: 220),
+          curve: Curves.easeOutBack,
+          child: MouseRegion(
+            cursor: SystemMouseCursors.click,
+            onEnter: (_) => setState(() => _hovered = true),
+            onExit: (_) => setState(() => _hovered = false),
+            child: AnimatedScale(
+              scale: _hovered ? 1.08 : 1.0,
+              duration: const Duration(milliseconds: 150),
+              curve: Curves.easeOut,
+              child: Tooltip(
+                message: 'Back to top',
+                child: AnimatedContainer(
+                  duration: const Duration(milliseconds: 180),
+                  width: 46,
+                  height: 46,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(14),
+                    gradient: LinearGradient(
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                      colors: _hovered
+                          ? const [Color(0xFF1E90FF), AppColors.accent]
+                          : const [Color(0xFF0A84FF), AppColors.buttonEnd],
+                    ),
+                    boxShadow: [
+                      BoxShadow(
+                        color: AppColors.accent.withValues(
+                          alpha: _hovered ? 0.62 : 0.42,
+                        ),
+                        blurRadius: _hovered ? 26 : 18,
+                        spreadRadius: _hovered ? 2 : 0,
+                        offset: const Offset(0, 4),
+                      ),
+                      BoxShadow(
+                        color: AppColors.accentWarm.withValues(
+                          alpha: _hovered ? 0.42 : 0.24,
+                        ),
+                        blurRadius: _hovered ? 22 : 14,
+                        offset: const Offset(0, 2),
+                      ),
+                    ],
+                  ),
+                  child: CustomPaint(
+                    foregroundPainter: _ProgressBorderPainter(
+                      progress: widget.progress,
+                      radius: 14,
+                      highlighted: _hovered,
+                    ),
+                    child: MovingHighlight(
+                      borderRadius: 14,
+                      intensity: _hovered ? 1.25 : 0.9,
+                      child: Material(
+                        color: Colors.transparent,
+                        child: InkWell(
+                          onTap: widget.onPressed,
+                          borderRadius: BorderRadius.circular(14),
+                          child: Center(
+                            child: AnimatedSlide(
+                              offset: _hovered
+                                  ? const Offset(0, -0.09)
+                                  : Offset.zero,
+                              duration: const Duration(milliseconds: 150),
+                              curve: Curves.easeOut,
+                              child: const Icon(
+                                Icons.arrow_upward_rounded,
+                                color: Colors.white,
+                                size: 22,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _ProgressBorderPainter extends CustomPainter {
+  final double progress;
+  final double radius;
+  final bool highlighted;
+
+  const _ProgressBorderPainter({
+    required this.progress,
+    required this.radius,
+    required this.highlighted,
+  });
+
+  Path _clockwiseRoundedRect(Rect rect, double r) {
+    final cx = rect.center.dx;
+    return Path()
+      ..moveTo(cx, rect.top)
+      ..lineTo(rect.right - r, rect.top)
+      ..arcToPoint(Offset(rect.right, rect.top + r), radius: Radius.circular(r))
+      ..lineTo(rect.right, rect.bottom - r)
+      ..arcToPoint(
+        Offset(rect.right - r, rect.bottom),
+        radius: Radius.circular(r),
+      )
+      ..lineTo(rect.left + r, rect.bottom)
+      ..arcToPoint(
+        Offset(rect.left, rect.bottom - r),
+        radius: Radius.circular(r),
+      )
+      ..lineTo(rect.left, rect.top + r)
+      ..arcToPoint(Offset(rect.left + r, rect.top), radius: Radius.circular(r))
+      ..close();
+  }
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final rect = Offset.zero & size;
+    final inset = rect.deflate(1.0);
+    final r = (radius - 1.0).clamp(2.0, inset.shortestSide / 2);
+    final fullPath = _clockwiseRoundedRect(inset, r);
+
+    final trackPaint = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.4
+      ..color = Colors.white.withValues(alpha: highlighted ? 0.42 : 0.28);
+    canvas.drawPath(fullPath, trackPaint);
+
+    final clamped = progress.clamp(0.0, 1.0);
+    if (clamped <= 0.005) return;
+
+    final progressPaint = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2.2
+      ..strokeCap = StrokeCap.round
+      ..shader = const LinearGradient(
+        begin: Alignment.topLeft,
+        end: Alignment.bottomRight,
+        colors: [
+          AppColors.accentWarm,
+          Color(0xFF7DF9FF),
+          Colors.white,
+        ],
+      ).createShader(rect);
+
+    for (final metric in fullPath.computeMetrics()) {
+      final activePath = metric.extractPath(0, metric.length * clamped);
+      canvas.drawPath(activePath, progressPaint);
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _ProgressBorderPainter oldDelegate) =>
+      oldDelegate.progress != progress ||
+      oldDelegate.radius != radius ||
+      oldDelegate.highlighted != highlighted;
 }

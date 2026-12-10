@@ -226,4 +226,61 @@ void main() {
     );
     expect(afterOpacity.opacity, equals(1.0));
   });
+
+  testWidgets('MovingGradientText animates continuously and responds to hover',
+      (WidgetTester tester) async {
+    tester.view.physicalSize = const Size(1280, 900);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(const PortfolioApp());
+    await tester.pump(const Duration(milliseconds: 2500));
+
+    final gradientTextFinder = find.byType(MovingGradientText);
+    expect(gradientTextFinder, findsOneWidget);
+
+    final rect = tester.getRect(gradientTextFinder);
+    final gesture = await tester.createGesture(kind: PointerDeviceKind.mouse);
+    await gesture.addPointer(location: rect.centerLeft);
+    addTearDown(gesture.removePointer);
+
+    await gesture.moveTo(rect.center);
+    await tester.pump(const Duration(milliseconds: 300));
+    await gesture.moveTo(rect.centerRight);
+    await tester.pump(const Duration(milliseconds: 300));
+
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('Back-to-top button appears on scroll and returns to top on tap',
+      (WidgetTester tester) async {
+    tester.view.physicalSize = const Size(1280, 900);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(const PortfolioApp());
+    await tester.pump(const Duration(milliseconds: 2500));
+
+    final scrollView = tester.widget<SingleChildScrollView>(
+      find.byWidgetPredicate(
+        (w) =>
+            w is SingleChildScrollView &&
+            w.scrollDirection == Axis.vertical &&
+            w.controller != null,
+      ),
+    );
+    scrollView.controller!.jumpTo(scrollView.controller!.position.maxScrollExtent);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+
+    final backToTop = find.byTooltip('Back to top');
+    expect(backToTop, findsOneWidget);
+
+    await tester.tap(backToTop);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 700));
+    expect(scrollView.controller!.offset, closeTo(0.0, 1.0));
+  });
 }
